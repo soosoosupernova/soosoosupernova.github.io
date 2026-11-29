@@ -1039,43 +1039,8 @@ body {
   word-break: keep-all;
 }
 
-/* 접었다 펴는 안내 본문 — 기본은 접힌 상태 */
-.info-fold { margin: 0; }
-.info-sum {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  cursor: pointer;
-  list-style: none;
-  padding: 2px 0 12px;
-  border-bottom: 1px dashed var(--line);
-}
-.info-sum::-webkit-details-marker { display: none; }
-.info-sum::marker { content: ''; }
-.info-sum h2 {
-  flex: 1;
-  margin: 0;
-  font-family: var(--pix);
-  font-size: 16px;
-  line-height: 1.5;
-  letter-spacing: -.01em;
-}
-.info-sum .fold-sub {
-  flex: none;
-  font-family: var(--pix);
-  font-size: 9px;
-  letter-spacing: .04em;
-  color: #8A6A22;
-  background: var(--butter);
-  border: 1px solid #D9C48C;
-  border-radius: 20px;
-  padding: 4px 9px 3px;
-}
-.info-sum .fold-open { display: none; }
-.info-fold[open] .fold-closed { display: none; }
-.info-fold[open] .fold-open { display: inline; }
-.info-fold[open] .info-sum { border-bottom: 0; padding-bottom: 0; }
-.info-body { padding-top: 14px; }
+/* 안내 본문은 처음부터 펼쳐진 상태로 보여요 */
+.info h2#infoTitle { margin: 0 0 14px; }
 
 .info-faq { margin: 6px 0 16px; }
 .info-faq summary {
