@@ -1433,6 +1433,37 @@
   $('cardBtn').addEventListener('click', function () { saveCard('own'); });
   $('friendCard').addEventListener('click', function () { saveCard('friend'); });
 
+  /* 카톡으로 보내기 — 기존 링크 복사·PNG 저장은 그대로 둔다 */
+  var KAKAO_IMG = 'https://soosoosupernova.github.io/taste-bingo/assets/share/kakao.png';
+  function kakaoShare(opts) {
+    if (typeof window.ssKakaoShare !== 'function') {
+      toast('카톡 공유를 불러오지 못했어요. 공유 링크를 복사해 주세요.');
+      return;
+    }
+    window.ssKakaoShare(opts);
+  }
+
+  $('kakaoBtn').addEventListener('click', function () {
+    kakaoShare({
+      title: '내 2026 취향, 몇 % 겹칠까?',
+      description: '눌러서 공감한 칸으로 취향 일치율을 봐요.',
+      imageUrl: KAKAO_IMG,
+      url: shareUrl(),
+      buttonTitle: '내 취향과 맞춰 보기'
+    });
+  });
+
+  $('kakaoReplyBtn').addEventListener('click', function () {
+    var s = calcStats(state.cells, state.ftapped);
+    kakaoShare({
+      title: '우리 취향 일치율 ' + s.rate + '%',
+      description: '내가 누른 칸과 일치율을 확인해 봐.',
+      imageUrl: KAKAO_IMG,
+      url: replyUrl(),
+      buttonTitle: '일치율 보기'
+    });
+  });
+
   $('replyBtn').addEventListener('click', function () {
     var s = calcStats(state.cells, state.ftapped);
     if (!s.matched) { toast('마음에 드는 칸을 먼저 눌러주세요.'); return; }

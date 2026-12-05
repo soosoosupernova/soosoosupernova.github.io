@@ -745,6 +745,28 @@
     });
   });
 
+  /* 카톡으로 보내기 — 공유 패널 안, 기존 복사 방식은 그대로 */
+  $('kakaoBtn').addEventListener('click', function () {
+    if (!myName) {
+      myName = ($('nameInput').value || '').replace(/\s+/g, ' ').trim().slice(0, 12);
+    }
+    saveMine();
+    var n = checkedCount();
+    $('shareUrl').value = shareUrl();
+    if (typeof window.ssKakaoShare !== 'function') {
+      copyText($('shareUrl').value);
+      toast('카톡 공유를 불러오지 못했어요. 링크를 복사했어요');
+      return;
+    }
+    window.ssKakaoShare({
+      title: (myName || '내') + '의 겨울취향표, ' + n + '/16 채움',
+      description: '이번 겨울 하고 싶은 일, 나는 ' + n + '칸 채웠어요.',
+      imageUrl: 'https://soosoosupernova.github.io/winter-bingo/assets/share/kakao.png',
+      url: shareUrl(),
+      buttonTitle: '내 겨울취향표 채우기'
+    });
+  });
+
   $('nameInput').addEventListener('input', function () {
     myName = ($('nameInput').value || '').replace(/\s+/g, ' ').slice(0, 12);
     $('shareUrl').value = shareUrl();

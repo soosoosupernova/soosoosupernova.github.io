@@ -148,6 +148,7 @@ button{font-family:inherit}
 .share-row{display:flex; gap:6px; align-items:stretch}
 .share-row input{flex:1; width:auto; font-size:9.5px; color:#5C7181; text-overflow:ellipsis}
 .share-hint{margin:9px 0 0; font-size:9.5px; line-height:1.7; color:#95A9B6; word-break:keep-all}
+.kakao-share-btn{display:block; width:100%; min-height:40px; margin:10px 0 0; background:#FEE500; border-color:#22313D; color:#22313D; font-size:10.5px; letter-spacing:.04em}
 .status{margin:10px 0 0; min-height:16px; font-size:10.5px; color:var(--ink2)}
 .status:empty{display:none}
 .save-preview{margin-top:12px; padding:11px; border:1px solid var(--line2); border-radius:2px; background:#fff; -webkit-touch-callout:default}

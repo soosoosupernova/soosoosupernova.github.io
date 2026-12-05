@@ -897,6 +897,23 @@
     $('btn-share').addEventListener('click', share);
     $('btn-copy').addEventListener('click', function () { copyText(shareText()); });
 
+    /* 카톡으로 보내기 — 제목은 「내 2027년은 N의 해」, 링크는 페이지 주소 */
+    $('btn-kakao').addEventListener('click', function () {
+      if (!current) { return; }
+      var pageUrl = location.href.split('#')[0].split('?')[0];
+      if (typeof window.ssKakaoShare !== 'function') {
+        copyText(pageUrl);
+        return;
+      }
+      window.ssKakaoShare({
+        title: '내 2027년은 ' + current.py + '의 해',
+        description: '생년월일로 보는 운명 수와 2027년 흐름, 타로 3장.',
+        imageUrl: 'https://soosoosupernova.github.io/destiny-number/assets/share/kakao.png',
+        url: pageUrl,
+        buttonTitle: '내 2027년 숫자 보기'
+      });
+    });
+
     w.addEventListener('scroll', watchBar, { passive: true });
 
     // 확인용: ?d=1990-04-27 (주소에 남지 않게 지운다)
