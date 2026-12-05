@@ -1143,3 +1143,8 @@ body {
 @media (prefers-reduced-motion: reduce) {
   * { transition: none !important; animation: none !important; }
 }
+
+/* 결과 화면 아래 이어서 해 보기 (2026-12-05) */
+.next-tools { margin: 18px 0 0; width: 100%; }
+.next-tools .next-strip { text-decoration: none; background: #fff; border: 2px solid var(--line); }
+.next-tools .next-strip img { width: 40px; height: 40px; }
