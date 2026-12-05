@@ -1042,6 +1042,7 @@
         '<p class="fine">같은 입력으로 목적별 헤드라인 3종, 1초 컷 소개글, 경력 리라이팅 초안 2개, 체크리스트, 키워드 8선을 만들어 두었습니다.</p>' +
         '<button type="button" class="btn btn-primary btn-lg" data-action="detail">상세 개조 리포트 보기' +
         '<span class="next-sub">헤드라인 3종 · 경력 문장 · 키워드</span></button>' +
+        '<a class="btn btn-ghost next-leave" href="https://soosoosupernova.github.io/leave-calculator/" data-next="leave-calculator">퇴사 전이라면, 남은 연차·수당 계산하기</a>' +
         '</div>';
     }
 
@@ -1059,6 +1060,7 @@
         '<button type="button" class="btn btn-ghost" data-action="print">📄 PDF로 저장</button>' +
         '<button type="button" class="btn btn-ghost" data-action="share">링크 공유</button>' +
         '<button type="button" class="btn btn-ghost" data-action="restart">새로 진단하기</button>' +
+        '<a class="btn btn-ghost" href="https://soosoosupernova.github.io/leave-calculator/" data-next="leave-calculator">남은 연차·수당 계산하기</a>' +
         '</div>' +
         '<p class="fine">입력한 내용은 이 브라우저에만 저장되고, 2시간이 지나면 사라집니다. 공유 링크에는 포지셔닝 유형 코드만 담깁니다.</p>' +
         '<p class="fine">문구는 자체 제작한 템플릿으로 만들어지며, 채용이나 계약 결과를 보장하지 않습니다.</p>' +

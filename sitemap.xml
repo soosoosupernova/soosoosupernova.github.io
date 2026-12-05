@@ -55,6 +55,24 @@
     <priority>0.7</priority>
   </url>
   <url>
+    <loc>https://soosoosupernova.github.io/resume-rebuilder/examples/ux-designer.html</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://soosoosupernova.github.io/resume-rebuilder/examples/marketer.html</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://soosoosupernova.github.io/resume-rebuilder/examples/developer.html</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://soosoosupernova.github.io/about.html</loc>
     <lastmod>2026-11-28</lastmod>
     <changefreq>yearly</changefreq>
