@@ -95,7 +95,7 @@
   ]
 }
 </script>
-<script src="../assets/analytics.js?v=20261205a" defer></script>
+<script src="../assets/analytics.js?v=20261205b" defer></script>
 </head>
 <body>
 <div class="page">
@@ -167,6 +167,7 @@
         <input id="shareUrl" type="text" readonly aria-describedby="shareHint">
         <button class="btn copy" id="copyBtn" type="button">복사</button>
       </div>
+      <button class="btn share kakao-share-btn" id="kakaoBtn" type="button">카톡으로 보내기</button>
       <p class="share-hint" id="shareHint">링크를 열면 내 빙고판이 그대로 보여요. 이름을 바꾸면 복사 버튼으로 한 번 더 복사해 주세요. 링크에는 이름과 체크한 칸만 담기고, 서버에는 아무것도 저장하지 않아요.</p>
     </div>
 
@@ -260,7 +261,8 @@
 <div class="confetti" id="confetti" aria-hidden="true"></div>
 <canvas id="cardCanvas" width="1080" height="1350" aria-hidden="true" style="position:absolute;left:-9999px;top:0;width:1px;height:1px"></canvas>
 <script src="data.js?v=20261125c"></script>
-<script src="app.js?v=20261205a"></script>
+<script src="../assets/kakao-share.js?v=20261205a"></script>
+<script src="app.js?v=20261205b"></script>
 <script src="https://t1.kakaocdn.net/kas/static/ba.min.js" async></script>
 </body>
 </html>
