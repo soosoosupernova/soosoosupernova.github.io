@@ -5,7 +5,7 @@
 (function () {
   'use strict';
 
-  var GA_ID = ''; // 예: 'G-XXXXXXXXXX'
+  var GA_ID = 'G-CY947N5JD5'; // 수수수 웹툴 GA4 측정 ID
   var HOST = 'soosoosupernova.github.io';
 
   window.sstrack = function () {};

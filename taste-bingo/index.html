@@ -94,7 +94,7 @@
 <!-- 애드센스: 사이트 승인·광고 단위가 붙기 전이라 로더 스크립트는 주석으로 둡니다. 다른 웹툴과 같은 방식으로 붙일 자리만 잡아둠.
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1054740103416682" crossorigin="anonymous"></script>
 -->
-<script src="../assets/analytics.js?v=20261205a" defer></script>
+<script src="../assets/analytics.js?v=20261205b" defer></script>
 </head>
 <body>
 <svg class="px-sheet" aria-hidden="true" focusable="false">
@@ -235,6 +235,7 @@
           <p class="sharebox-hint" id="shareHint">링크를 복사했어요. 붙여넣기로 보내주세요.</p>
         </div>
         <button class="btn ghost" id="cardBtn" type="button">📸 카드 저장(PNG)</button>
+        <button class="btn ghost" id="kakaoBtn" type="button">카톡으로 보내기</button>
         <button class="btn ghost" id="editBtn" type="button">취향 더 고르기</button>
       </div>
       <p class="status" id="boardStatus" role="status" aria-live="polite"></p>
@@ -282,6 +283,7 @@
         </div>
         <button class="btn ghost" id="mineBtn" type="button">✨ 내 취향 빙고도 만들기</button>
         <button class="btn ghost" id="friendCard" type="button">📸 결과 카드 저장(PNG)</button>
+        <button class="btn ghost" id="kakaoReplyBtn" type="button">카톡으로 보내기</button>
       </div>
       <p class="status" id="friendStatus" role="status" aria-live="polite"></p>
       <div class="save-preview" id="friendPreview" hidden>
@@ -371,6 +373,7 @@
 <div class="confetti" id="confetti" aria-hidden="true"></div>
 <canvas id="cardCanvas" width="1080" height="1350" aria-hidden="true" style="position:absolute;left:-9999px;top:0;width:1px;height:1px"></canvas>
 <script src="data.js?v=20261125a"></script>
-<script src="app.js?v=20261205a"></script>
+<script src="../assets/kakao-share.js?v=20261205a"></script>
+<script src="app.js?v=20261205b"></script>
 </body>
 </html>
