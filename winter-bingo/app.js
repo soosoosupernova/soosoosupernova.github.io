@@ -759,7 +759,7 @@
       return;
     }
     window.ssKakaoShare({
-      title: (myName || '내') + '의 겨울취향표, ' + n + '/16 채움',
+      title: (myName ? myName + '님의 겨울취향표' : '내 겨울취향표') + ', ' + n + '/16 채움',
       description: '이번 겨울 하고 싶은 일, 나는 ' + n + '칸 채웠어요.',
       imageUrl: 'https://soosoosupernova.github.io/winter-bingo/assets/share/kakao.png',
       url: shareUrl(),

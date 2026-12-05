@@ -1163,7 +1163,7 @@
       .then(function (res) {
         var base = drawCard('card', t, res[0], res[2]);
         var cv = drawGreetingCard(base, to, phrase);
-        return deliverCard(cv, '2027-talisman-greeting.png', '인사 카드를 저장했어요. (1080×1550)');
+        return deliverCard(cv, '2027-talisman-greeting.png', '인사 카드를 저장했어요. (1080×1560)');
       })
       .catch(function () {
         $('statusMsg').textContent = '카드를 만들지 못했어요. 한 번 더 눌러주세요.';
