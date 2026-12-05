@@ -612,3 +612,12 @@ select:focus-visible{outline:2px solid var(--pink2);outline-offset:2px}
   .actionbar,.toast{transition:none}
   .screen.is-on{animation:none}
 }
+
+/* 결과 화면 아래 부적 카드 연결 (2026-12-05) */
+.next-card{display:flex;flex-direction:column;gap:4px;color:var(--ink);text-decoration:none;background:var(--cream)}
+.next-card:active{transform:translate(2px,2px)}
+.next-k{font-family:var(--f-px);font-size:9.5px;letter-spacing:.08em;color:var(--mute)}
+.next-t{font-family:var(--f-px);font-size:16px;font-weight:700;line-height:1.45}
+.next-d{font-size:13px;line-height:1.7;color:var(--ink2);word-break:keep-all}
+.next-go{align-self:flex-end;margin-top:4px;font-family:var(--f-px);font-size:11px;color:var(--ink)}
+@media print{.next-card{display:none!important}}

@@ -431,3 +431,10 @@ h2{margin:0 0 8px; font-family:var(--px); font-size:16px; line-height:1.4; lette
   h1{font-size:24px}
   h2{font-size:18px}
 }
+
+/* 답장 링크 (2026-12-05) */
+#replyBox input + label{margin-top:9px}
+#replyNick{
+  width:100%; padding:9px 10px; border:2px solid var(--line2); background:#fff; font:600 13px var(--f); color:var(--ink);
+}
+#replyNick:focus{border-color:var(--hot); outline:none}
