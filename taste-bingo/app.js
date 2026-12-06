@@ -149,7 +149,10 @@
     iconOf: {},           // 빙고판 칸별 아이콘 (플리 컬러 CD·LP)
     ownTapped: {},        // 내 판 FREE 칸 체크
     fnick: '',
-    ftapped: {}           // 친구 참여 칸 (취향 칸 공감·FREE 칸 체크)
+    ftapped: {},          // 친구 참여 칸 (취향 칸 공감·FREE 칸 체크)
+    braw: '',             // 받은 공유 링크의 b 값 (답장 링크에 그대로 붙임)
+    replyView: false,     // 답장 링크로 열었을 때: 친구가 누른 칸을 보여주기만 함
+    rnick: ''
   };
 
   /* ================= 공통 ================= */
@@ -682,6 +685,48 @@
     return { nick: nick, size: n, cells: cells };
   }
 
+  /* ================= 답장 링크 =================
+     ?b=판&r=답장 — 답장에는 친구 이름과 누른 칸 비트마스크만 담는다 */
+
+  function tappedMask() {
+    var mask = 0;
+    state.cells.forEach(function (c, i) { if (state.ftapped[i]) { mask |= (1 << i); } });
+    return mask;
+  }
+
+  function replyUrl() {
+    var nick = clean($('replyNick').value).slice(0, 12);
+    var code = b64urlEncode('r1|' + nick + '|' + tappedMask().toString(16));
+    return location.origin + location.pathname + '?b=' + state.braw + '&r=' + code;
+  }
+
+  function decodeReply(raw, cells) {
+    var seg = b64urlDecode(raw).split('|');
+    if (seg.length !== 3 || seg[0] !== 'r1' || !/^[0-9a-f]{1,4}$/.test(seg[2])) { throw new Error('reply'); }
+    var mask = parseInt(seg[2], 16);
+    var tapped = {};
+    for (var i = 0; i < cells.length; i += 1) { if (mask & (1 << i)) { tapped[i] = true; } }
+    return { nick: clean(seg[1]).slice(0, 12), tapped: tapped };
+  }
+
+  function refreshReplyUrl() {
+    if ($('replyBox').hidden) { return; }
+    $('replyUrl').value = replyUrl();
+  }
+
+  function applyReplyView() {
+    var on = state.replyView;
+    var who = state.rnick || '친구';
+    $('friendKicker').textContent = on ? '2026 연말 결산 · 친구의 답장' : '2026 연말 결산 · 친구 참여';
+    $('replyBtn').hidden = on;
+    if (on) {
+      $('replyBox').hidden = true;
+      $('friendTitle').textContent = who + '님이 보낸 답장';
+      $('friendSub').textContent = (state.fnick ? state.fnick + '님의' : '내') + ' 2026 취향 빙고에서 ' + who + '님이 공감한 칸이에요.';
+      $('friendBoard').setAttribute('aria-label', who + '님이 공감한 칸을 표시한 취향 빙고판');
+    }
+  }
+
   /* ================= 친구 참여 ================= */
 
   function calcStats(cells, tapped) {
@@ -809,6 +854,7 @@
   }
 
   function tapCell(el) {
+    if (state.replyView) { toast('답장 화면은 보기 전용이에요.'); return; }
     var i = parseInt(el.dataset.idx, 10);
     if (isNaN(i) || !state.cells || !state.cells[i]) { return; }
     var cell = state.cells[i];
@@ -823,6 +869,7 @@
       el.setAttribute('aria-label', 'FREE 칸' + (on ? ' 체크함' : ' 눌러서 체크'));
       var ck = el.querySelector('.tap-check');
       if (ck) { ck.hidden = !on; }
+      refreshReplyUrl();
       return;
     }
     if (state.ftapped[i]) { delete state.ftapped[i]; } else { state.ftapped[i] = true; }
@@ -830,6 +877,7 @@
     void el.offsetWidth;
     if (state.ftapped[i]) { el.classList.add('pop'); }
     updateFriend();
+    refreshReplyUrl();
   }
 
   /* 내 판 FREE 칸도 눌러서 체크 표시를 토글 */
@@ -1370,10 +1418,10 @@
     var box = $('sharebox');
     var input = $('shareUrl');
     input.value = url;
-    copyText(url).then(function (ok) {
+    copyText('내 2026 취향, 몇 % 겹치는지 눌러 봐 👉 ' + url).then(function (ok) {
       box.hidden = false;
       $('shareHint').textContent = ok
-        ? '링크를 복사했어요. 붙여넣기로 보내주세요. (길어서 잘려 보여도 끝까지 복사돼요)'
+        ? '문구와 링크를 복사했어요. 붙여넣기로 보내주세요. (길어서 잘려 보여도 끝까지 복사돼요)'
         : '복사가 막혔어요. 위 주소를 길게 눌러 직접 복사해주세요.';
       $('previewLink').href = url;
       if (ok) { toast('공유 링크를 복사했어요.'); }
@@ -1384,6 +1432,55 @@
 
   $('cardBtn').addEventListener('click', function () { saveCard('own'); });
   $('friendCard').addEventListener('click', function () { saveCard('friend'); });
+
+  /* 카톡으로 보내기 — 기존 링크 복사·PNG 저장은 그대로 둔다 */
+  var KAKAO_IMG = 'https://soosoosupernova.github.io/taste-bingo/assets/share/kakao.png';
+  function kakaoShare(opts) {
+    if (typeof window.ssKakaoShare !== 'function') {
+      toast('카톡 공유를 불러오지 못했어요. 공유 링크를 복사해 주세요.');
+      return;
+    }
+    window.ssKakaoShare(opts);
+  }
+
+  $('kakaoBtn').addEventListener('click', function () {
+    kakaoShare({
+      title: '내 2026 취향, 몇 % 겹칠까?',
+      description: '눌러서 공감한 칸으로 취향 일치율을 봐요.',
+      imageUrl: KAKAO_IMG,
+      url: shareUrl(),
+      buttonTitle: '내 취향과 맞춰 보기'
+    });
+  });
+
+  $('kakaoReplyBtn').addEventListener('click', function () {
+    var s = calcStats(state.cells, state.ftapped);
+    kakaoShare({
+      title: '우리 취향 일치율 ' + s.rate + '%',
+      description: '내가 누른 칸과 일치율을 확인해 봐.',
+      imageUrl: KAKAO_IMG,
+      url: replyUrl(),
+      buttonTitle: '일치율 보기'
+    });
+  });
+
+  $('replyBtn').addEventListener('click', function () {
+    var s = calcStats(state.cells, state.ftapped);
+    if (!s.matched) { toast('마음에 드는 칸을 먼저 눌러주세요.'); return; }
+    var box = $('replyBox');
+    box.hidden = false;
+    var url = replyUrl();
+    $('replyUrl').value = url;
+    copyText('우리 취향 일치율 ' + s.rate + '%! 내가 누른 칸 확인해 봐 👉 ' + url).then(function (ok) {
+      $('replyHint').textContent = ok
+        ? '문구와 답장 링크를 복사했어요. 이름을 바꿨거나 칸을 더 눌렀다면 버튼을 한 번 더 눌러주세요.'
+        : '복사가 막혔어요. 위 주소를 길게 눌러 직접 복사해주세요.';
+      if (ok) { toast('답장 링크를 복사했어요.'); }
+    });
+  });
+
+  $('replyNick').addEventListener('input', refreshReplyUrl);
+  $('replyUrl').addEventListener('click', function () { this.select(); });
 
   $('friendBoard').addEventListener('click', function (e) {
     var el = e.target.closest('.cell');
@@ -1396,6 +1493,11 @@
   });
 
   $('mineBtn').addEventListener('click', function () {
+    state.replyView = false;
+    state.rnick = '';
+    state.braw = '';
+    applyReplyView();
+    $('replyBox').hidden = true;
     state.fnick = '';
     state.cells = null;
     state.size = 4;
@@ -1424,7 +1526,19 @@
         state.cells = data.cells;
         state.iconOf = assignIcons(data.cells);
         state.ftapped = {};
+        state.braw = raw;
+        var rraw = '';
+        try { rraw = new URLSearchParams(location.search).get('r') || ''; } catch (e) { rraw = ''; }
+        if (rraw) {
+          try {
+            var reply = decodeReply(rraw, data.cells);
+            state.replyView = true;
+            state.rnick = reply.nick;
+            state.ftapped = reply.tapped;
+          } catch (e) { state.replyView = false; }
+        }
         renderFriend();
+        applyReplyView();
         return;
       }
       var n = $('notice');

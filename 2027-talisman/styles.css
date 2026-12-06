@@ -757,7 +757,7 @@ body {
 .actions {
   margin: 20px 0 0;
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(2, 1fr);
   gap: 8px;
 }
 .actions button {
@@ -774,8 +774,117 @@ body {
   white-space: nowrap;
 }
 .actions button.primary { background: var(--pink); color: #fff; box-shadow: 2px 2px 0 var(--ink); }
+.actions button.kakao { background: #FEE500; box-shadow: 2px 2px 0 var(--ink); }
 .actions button:active { transform: translate(2px, 2px); box-shadow: none; }
 .actions button[disabled] { opacity: .6; cursor: default; }
+
+/* ── 새해 인사 카드로 보내기 ─────────────── */
+.greet-strip { background: #fff; border-style: dashed; border-color: #C9BFE8; }
+.greet-strip img { opacity: .92; }
+.greet-panel {
+  margin: 12px 0 0;
+  padding: 13px 12px 15px;
+  background: #FFFDF6;
+  border: 2px solid var(--line);
+  border-radius: 16px;
+}
+.greet-lead {
+  margin: 0 0 10px;
+  text-align: center;
+  font-size: 10px;
+  line-height: 1.5;
+  color: var(--ink-soft);
+  word-break: keep-all;
+}
+.greet-name {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 0 0 10px;
+  padding: 7px 9px;
+  background: #fff;
+  border: 2px solid var(--line);
+  border-radius: 10px;
+}
+.greet-name > span {
+  flex: none;
+  font-family: var(--pix);
+  font-size: 8.5px;
+  letter-spacing: .06em;
+  color: var(--ink-soft);
+}
+.greet-name input {
+  flex: 1;
+  min-width: 0;
+  border: 0;
+  background: transparent;
+  font-family: var(--txt);
+  font-size: 12px;
+  color: var(--ink);
+  outline: none;
+}
+.greet-name .unit {
+  flex: none;
+  font-size: 10px;
+  color: var(--ink-faint);
+}
+.greet-phrases { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+.greet-phrases button {
+  cursor: pointer;
+  background: #fff;
+  color: var(--ink-soft);
+  border: 2px solid var(--line);
+  border-radius: 9px;
+  padding: 9px 4px;
+  font-family: var(--txt);
+  font-size: 10px;
+  line-height: 1.35;
+  word-break: keep-all;
+}
+.greet-phrases button[aria-checked="true"] {
+  background: var(--butter);
+  border-color: var(--ink);
+  color: var(--ink);
+  box-shadow: 2px 2px 0 rgba(36, 31, 51, .12);
+}
+.greet-actions { margin: 12px 0 0; display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.greet-actions button {
+  cursor: pointer;
+  border: 2px solid var(--ink);
+  border-radius: 8px;
+  padding: 11px 2px;
+  font-family: var(--pix);
+  font-size: 10px;
+  letter-spacing: .01em;
+  background: #fff;
+  color: var(--ink);
+  box-shadow: 2px 2px 0 #E0D6F2;
+}
+.greet-actions button.primary { background: var(--pink); color: #fff; box-shadow: 2px 2px 0 var(--ink); }
+.greet-actions button:active { transform: translate(2px, 2px); box-shadow: none; }
+.greet-actions button[disabled] { opacity: .6; cursor: default; }
+
+/* ── 친구가 보낸 부적 (&to=) ─────────────── */
+.to-note {
+  margin: 0 0 10px;
+  padding: 9px 12px;
+  text-align: center;
+  font-family: var(--pix);
+  font-size: 9.5px;
+  letter-spacing: .02em;
+  line-height: 1.6;
+  color: var(--ink);
+  background: var(--butter);
+  border: 2px dashed #C9A96A;
+  border-radius: 12px;
+  word-break: keep-all;
+}
+#result.from-friend .friend-cta .cta {
+  font-size: 16px;
+  padding: 18px 16px;
+  box-shadow: 3px 3px 0 var(--ink);
+}
+#result.from-friend .friend-cta { margin-top: 22px; }
 
 /* ── 모두의 보너스 부적 (복실양) ─────────── */
 .bonus-strip {
@@ -1143,3 +1252,8 @@ body {
 @media (prefers-reduced-motion: reduce) {
   * { transition: none !important; animation: none !important; }
 }
+
+/* 결과 화면 아래 이어서 해 보기 (2026-12-05) */
+.next-tools { margin: 18px 0 0; width: 100%; }
+.next-tools .next-strip { text-decoration: none; background: #fff; border: 2px solid var(--line); }
+.next-tools .next-strip img { width: 40px; height: 40px; }

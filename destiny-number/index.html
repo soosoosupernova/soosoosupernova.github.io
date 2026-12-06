@@ -72,7 +72,7 @@
 .seo-links a{color:var(--sky2);font-weight:600}
 @media print{.seo-num,.seo-links{display:none!important}}
 </style>
-<link rel="stylesheet" href="styles.css?v=20261127a">
+<link rel="stylesheet" href="styles.css?v=20261205b">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -138,6 +138,7 @@
   ]
 }
 </script>
+<script src="../assets/analytics.js?v=20261205b" defer></script>
 </head>
 <body>
 
@@ -485,6 +486,13 @@
       <div class="calc-body" id="calc-body"></div>
     </details>
 
+    <a class="card next-card" href="../2027-talisman/" data-next="2027-talisman">
+      <span class="next-k">NEXT</span>
+      <span class="next-t">2027 부적 카드도 뽑기</span>
+      <span class="next-d">네 번 고르면 열여섯 동물 부적 가운데 내 부적이 나와요. 태어난 해를 넣으면 띠별 2027 한 줄도 붙어요.</span>
+      <span class="next-go" aria-hidden="true">뽑으러 가기 ▶</span>
+    </a>
+
     <p class="fine out-fine">수비학과 타로는 재미로 보는 참고용이에요. 결과가 사람을 정하지는 않아요.</p>
 
     <div class="save-preview" id="savePreview" hidden>
@@ -516,12 +524,16 @@
   <button type="button" class="btn btn-paper" id="btn-copy">
     문구 복사
   </button>
+  <button type="button" class="btn btn-paper btn-kakao" id="btn-kakao">
+    카톡으로 보내기
+  </button>
 </div>
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script src="data.js?v=20261120c"></script>
-<script src="app.js?v=20261127a"></script>
+<script src="../assets/kakao-share.js?v=20261205a"></script>
+<script src="app.js?v=20261205b"></script>
 <script src="https://t1.daumcdn.net/kas/static/ba.min.js" async></script>
 </body>
 </html>

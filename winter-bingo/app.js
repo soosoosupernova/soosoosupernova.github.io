@@ -155,6 +155,7 @@
     if (mode !== 'mine') { return; }
     var before = bingoLines().length;
     state[i] = !state[i];
+    saveMine();
     render();
     var el = $('board').children[i];
     if (el && state[i]) { el.classList.add('pop'); }
@@ -220,6 +221,40 @@
     var mask = parseInt(s, 16) & 0xffff;
     var nm = String(q.get('n') || '').replace(/\s+/g, ' ').trim().slice(0, 12);
     return { mask: mask, name: nm };
+  }
+
+  /* ---------------- 이어서 채우기 (이 기기 브라우저에만 저장) ---------------- */
+  var STORE_KEY = 'winter-bingo:v1';
+
+  function saveMine() {
+    if (mode !== 'mine') { return; }
+    try {
+      localStorage.setItem(STORE_KEY, JSON.stringify({ s: maskHex(), n: myName, t: Date.now() }));
+    } catch (e) {}
+  }
+
+  function loadMine() {
+    try {
+      var raw = localStorage.getItem(STORE_KEY);
+      if (!raw) { return null; }
+      var o = JSON.parse(raw);
+      if (!o || !/^[0-9a-fA-F]{1,4}$/.test(String(o.s || ''))) { return null; }
+      var nm = String(o.n || '').replace(/\s+/g, ' ').trim().slice(0, 12);
+      return { mask: parseInt(o.s, 16) & 0xffff, name: nm };
+    } catch (e) { return null; }
+  }
+
+  function clearMine() {
+    try { localStorage.removeItem(STORE_KEY); } catch (e) {}
+  }
+
+  function applyMine(saved) {
+    state = new Array(16).fill(false);
+    if (!saved) { return 0; }
+    for (var i = 0; i < 16; i++) { state[i] = !!(saved.mask & (1 << i)); }
+    myName = saved.name || '';
+    $('nameInput').value = myName;
+    return checkedCount();
   }
 
   function fallbackCopy(text) {
@@ -687,6 +722,7 @@
   $('resetBtn').addEventListener('click', function () {
     if (!confirm('체크한 미션을 모두 지울까요?')) { return; }
     state = new Array(16).fill(false);
+    clearMine();
     render();
     toast('빙고판을 새로 폈어요');
   });
@@ -694,6 +730,7 @@
   $('shareBtn').addEventListener('click', function () {
     myName = ($('nameInput').value || '').replace(/\s+/g, ' ').trim().slice(0, 12);
     $('nameInput').value = myName;
+    saveMine();
     $('shareUrl').value = shareUrl();
     $('sharePanel').hidden = false;
     copyText($('shareUrl').value).then(function (ok) {
@@ -708,22 +745,45 @@
     });
   });
 
+  /* 카톡으로 보내기 — 공유 패널 안, 기존 복사 방식은 그대로 */
+  $('kakaoBtn').addEventListener('click', function () {
+    if (!myName) {
+      myName = ($('nameInput').value || '').replace(/\s+/g, ' ').trim().slice(0, 12);
+    }
+    saveMine();
+    var n = checkedCount();
+    $('shareUrl').value = shareUrl();
+    if (typeof window.ssKakaoShare !== 'function') {
+      copyText($('shareUrl').value);
+      toast('카톡 공유를 불러오지 못했어요. 링크를 복사했어요');
+      return;
+    }
+    window.ssKakaoShare({
+      title: (myName ? myName + '님의 겨울취향표' : '내 겨울취향표') + ', ' + n + '/16 채움',
+      description: '이번 겨울 하고 싶은 일, 나는 ' + n + '칸 채웠어요.',
+      imageUrl: 'https://soosoosupernova.github.io/winter-bingo/assets/share/kakao.png',
+      url: shareUrl(),
+      buttonTitle: '내 겨울취향표 채우기'
+    });
+  });
+
   $('nameInput').addEventListener('input', function () {
     myName = ($('nameInput').value || '').replace(/\s+/g, ' ').slice(0, 12);
     $('shareUrl').value = shareUrl();
+    saveMine();
   });
 
   $('mineBtn').addEventListener('click', function () {
     mode = 'mine';
     friend = null;
-    state = new Array(16).fill(false);
+    var resumed = applyMine(loadMine());
     try { history.replaceState(null, '', location.pathname); } catch (e) {}
     document.title = PAGE_TITLE;
     $('sharePanel').hidden = true;
     $('statusMsg').textContent = '';
     $('savePreview').hidden = true;
     render();
-    toast('내 빙고판을 새로 폈어요');
+    toast(resumed ? '내 빙고판을 이어서 채워요' : '내 빙고판을 새로 폈어요');
     window.scrollTo(0, 0);
   });
 
@@ -734,6 +794,8 @@
     friend = shared;
     for (var i = 0; i < 16; i++) { state[i] = !!(shared.mask & (1 << i)); }
     $('sharePanel').hidden = true;
+  } else if (applyMine(loadMine()) > 0) {
+    setTimeout(function () { toast('지난번에 채운 칸을 이어서 보여 드려요'); }, 400);
   }
   render();
 })();

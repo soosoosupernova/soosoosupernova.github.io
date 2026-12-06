@@ -437,4 +437,5 @@
   .next-title{margin-top:8px;font-size:19px;line-height:1.45}
   .next-card .fine{margin-top:8px}
   .next-card .btn{margin-top:16px;flex-direction:column;gap:1px;line-height:1.4}
+  .next-card .btn.next-leave{margin-top:10px;font-size:13.5px;color:var(--sub);background:#fff}
   .next-sub{font-size:12px;font-weight:500;opacity:.85;letter-spacing:0}
