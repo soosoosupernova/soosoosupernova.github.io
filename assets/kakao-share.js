@@ -17,8 +17,10 @@
   var initTried = false;
 
   /* ───────── SDK 불러오기 ───────── */
+  /* 2.8.5 번들은 Kakao.init()을 부른 뒤에야 Kakao.Share를 붙인다.
+     그래서 로드 여부는 init 함수의 존재로만 판단한다. */
   function sdkReady() {
-    return !!(window.Kakao && window.Kakao.Share && window.Kakao.init);
+    return !!(window.Kakao && window.Kakao.init);
   }
 
   function loadSdk() {
@@ -141,7 +143,7 @@
     }
 
     loadSdk().then(function (ok) {
-      if (!ok || !initSdk()) {
+      if (!ok || !initSdk() || !window.Kakao.Share || !window.Kakao.Share.sendDefault) {
         copyFallback(url);
         return;
       }
