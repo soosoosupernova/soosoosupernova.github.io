@@ -27,7 +27,7 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23FFF6D8'/%3E%3Crect x='4.5' y='4.5' width='23' height='23' rx='4' fill='none' stroke='%23241F33' stroke-width='2' stroke-dasharray='4 3'/%3E%3Cpath d='M16 23.5c-4-3-7-5.6-7-9.2a3.6 3.6 0 0 1 7-1.1 3.6 3.6 0 0 1 7 1.1c0 3.6-3 6.2-7 9.2z' fill='%23FF7DA6'/%3E%3C/svg%3E">
 <link rel="apple-touch-icon" href="assets/characters/sheep-mascot.webp">
 <link rel="preload" as="image" href="assets/characters/sheep-mascot.webp" type="image/webp">
-<link rel="stylesheet" href="styles.css?v=20261130a">
+<link rel="stylesheet" href="styles.css?v=20261205b">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -99,6 +99,7 @@
   ]
 }
 </script>
+<script src="../assets/analytics.js?v=20261205b" defer></script>
 </head>
 <body>
 <div class="app">
@@ -183,6 +184,7 @@
       <span class="right">2027</span>
     </header>
     <div class="result-body">
+      <p class="to-note" id="toNote" hidden></p>
       <p class="result-lead" id="resultLead"><span class="s">★</span> 2027 한 해를 지켜줄 부적 <span class="s">★</span></p>
 
       <article class="card" id="card">
@@ -224,7 +226,28 @@
         <button class="primary" id="saveBtn" type="button">PNG 저장</button>
         <button id="profileBtn" type="button">프사로</button>
         <button id="shareBtn" type="button">공유</button>
+        <button class="kakao" id="kakaoBtn" type="button">카톡으로 보내기</button>
       </div>
+
+      <button class="bonus-strip greet-strip" id="greetBtn" type="button" aria-controls="greetPanel" aria-expanded="false">
+        <img src="assets/icons/envelope.svg" alt="" width="44" height="44">
+        <span class="bs-txt"><b>새해 인사 카드로 보내기</b><span>받는 사람 이름과 인사 한 줄을 얹어 보내요</span></span>
+        <span class="bs-go" aria-hidden="true">열기</span>
+      </button>
+
+      <section class="greet-panel" id="greetPanel" aria-label="새해 인사 카드로 보내기" hidden>
+        <p class="greet-lead">이름을 넣으면 카드 위에 얹어 드려요</p>
+        <label class="greet-name" for="greetName">
+          <span>받는 사람</span>
+          <input id="greetName" type="text" maxlength="12" autocomplete="off" placeholder="이름 (안 넣어도 돼요)" aria-label="받는 사람 이름, 선택, 열두 자까지">
+          <span class="unit">에게</span>
+        </label>
+        <div class="greet-phrases" id="greetPhrases" role="radiogroup" aria-label="인사 문구"></div>
+        <div class="greet-actions">
+          <button class="primary" id="greetSaveBtn" type="button">인사 카드 저장</button>
+          <button id="greetKakaoBtn" type="button">카톡으로 보내기</button>
+        </div>
+      </section>
 
       <button class="bonus-strip" id="bonusBtn" type="button" aria-controls="bonusPanel" aria-expanded="false">
         <img src="assets/characters/sheep-mascot.webp" alt="" width="46" height="46">
@@ -283,6 +306,19 @@
           <p>내 부적은 여기서 새로 뽑아요.</p>
         </div>
       </div>
+
+      <nav class="next-tools" aria-label="이어서 해 보기">
+        <a class="bonus-strip next-strip" href="../destiny-number/" data-next="destiny-number">
+          <img src="assets/characters/type-6-owl.webp" alt="" width="46" height="46">
+          <span class="bs-txt"><b>2027 개인년수도 보기</b><span>생년월일로 보는 2027년 숫자 흐름과 타로 3장</span></span>
+          <span class="bs-go" aria-hidden="true">가기</span>
+        </a>
+        <a class="bonus-strip next-strip" href="../2027-keyring/" data-next="2027-keyring">
+          <img src="../2027-keyring/assets/characters/type-5-squirrel.webp" alt="" width="46" height="46">
+          <span class="bs-txt"><b>2027 행운 키링도 뽑기</b><span>태어난 해와 질문 6개로 고르는 내 키링 캐릭터</span></span>
+          <span class="bs-go" aria-hidden="true">가기</span>
+        </a>
+      </nav>
 
       <p class="status" id="statusMsg" role="status" aria-live="polite"></p>
 
@@ -418,8 +454,9 @@
 </section>
 
 <canvas id="cardCanvas" width="1080" height="1350" aria-hidden="true" style="position:absolute;left:-9999px;top:0;width:1px;height:1px"></canvas>
+<script src="../assets/kakao-share.js?v=20261205a"></script>
 <script src="data.js?v=20261126d"></script>
-<script src="app.js?v=20261126d"></script>
+<script src="app.js?v=20261205b"></script>
 <script src="https://t1.kakaocdn.net/kas/static/ba.min.js" async></script>
 </body>
 </html>

@@ -61,7 +61,7 @@
         {
           "@type": "Question",
           "name": "체크한 칸은 어디에 저장되나요?",
-          "acceptedAnswer": { "@type": "Answer", "text": "브라우저 안에서만 기억해요. 창을 닫으면 처음 상태로 돌아가고, 공유 링크를 만들 때만 주소 안에 담겨요." }
+          "acceptedAnswer": { "@type": "Answer", "text": "이 기기의 브라우저에만 기억해 둬서, 창을 닫았다 다시 열어도 이어서 채울 수 있어요. 서버로는 보내지 않고, ‘처음부터’를 누르면 지워져요." }
         },
         {
           "@type": "Question",
@@ -95,6 +95,7 @@
   ]
 }
 </script>
+<script src="../assets/analytics.js?v=20261205b" defer></script>
 </head>
 <body>
 <div class="page">
@@ -155,7 +156,7 @@
       </div>
     </section>
 
-    <p class="board-fine">체크한 칸과 이름은 서버로 보내지 않고 브라우저 안에서만 계산해요.</p>
+    <p class="board-fine">체크한 칸과 이름은 서버로 보내지 않고 이 기기의 브라우저에만 저장해요. 겨울 내내 이어서 채워 보세요.</p>
 
     <div class="share-panel" id="sharePanel" hidden>
       <p class="share-title">친구에게 공유하기</p>
@@ -166,6 +167,7 @@
         <input id="shareUrl" type="text" readonly aria-describedby="shareHint">
         <button class="btn copy" id="copyBtn" type="button">복사</button>
       </div>
+      <button class="btn share kakao-share-btn" id="kakaoBtn" type="button">카톡으로 보내기</button>
       <p class="share-hint" id="shareHint">링크를 열면 내 빙고판이 그대로 보여요. 이름을 바꾸면 복사 버튼으로 한 번 더 복사해 주세요. 링크에는 이름과 체크한 칸만 담기고, 서버에는 아무것도 저장하지 않아요.</p>
     </div>
 
@@ -190,7 +192,7 @@
       <li><b>빙고는 10줄</b>가로·세로 4줄에 대각선 2줄을 봐요. 한 줄에 든 네 칸이 다 차면 CLEAR 도장이 골드로 바뀌고 완성한 빙고가 1줄 올라가요.</li>
       <li><b>링크로 공유</b>내가 체크한 칸과 이름이 주소 뒤에 붙어요. 링크를 가진 사람만 열어볼 수 있고 서버에는 저장하지 않아요.</li>
       <li><b>카드는 PNG</b>이미지 저장을 누르면 1080×1350 카드 한 장이 돼요. 카톡이나 인스타 안에서는 화면에 뜬 카드를 길게 눌러 저장해요.</li>
-      <li><b>저장 위치</b>체크한 칸은 브라우저 안에서만 기억해요. 창을 닫으면 처음 상태로 돌아가요.</li>
+      <li><b>저장 위치</b>체크한 칸은 이 기기의 브라우저에만 기억해요. 다시 열면 이어서 채울 수 있고, ‘처음부터’를 누르면 지워져요.</li>
     </ul>
 
     <h3>어느 줄부터 채울까</h3>
@@ -222,7 +224,7 @@
       <dl class="faq-list">
         <dt>빙고 줄은 몇 줄까지 세나요?</dt><dd>가로 4줄, 세로 4줄, 대각선 2줄로 모두 10줄을 봐요. 한 줄에 든 네 칸이 다 체크되면 빙고 1줄이에요. 완성한 줄의 네 칸은 CLEAR 도장이 골드로 바뀌어요.</dd>
         <dt>친구에게 보낸 링크에는 무엇이 담기나요?</dt><dd>공유할 때 적은 이름과 체크한 칸 16개가 주소 뒤에 붙어요. 서버에 저장하지 않아서 링크를 가진 사람만 열어볼 수 있고, 친구가 링크에서 누른 내용도 저장되지 않아요.</dd>
-        <dt>체크한 칸은 어디에 저장되나요?</dt><dd>브라우저 안에서만 기억해요. 창을 닫으면 처음 상태로 돌아가고, 공유 링크를 만들 때만 주소 안에 담겨요.</dd>
+        <dt>체크한 칸은 어디에 저장되나요?</dt><dd>이 기기의 브라우저에만 기억해 둬서, 창을 닫았다 다시 열어도 이어서 채울 수 있어요. 서버로는 보내지 않고, ‘처음부터’를 누르면 지워져요.</dd>
         <dt>친구 링크에서 내 칸을 바꿀 수 있나요?</dt><dd>없어요. 친구 화면은 보기만 되고, ‘나도 내 겨울취향표 채워보기’를 누르면 친구 자기 판이 빈 칸에서 새로 열려요.</dd>
         <dt>이미지가 저장되지 않을 때는 어떻게 하나요?</dt><dd>카카오톡이나 인스타그램 안에서 열면 저장이 막힐 수 있어요. 그때는 화면에 뜬 카드 이미지를 길게 눌러 저장하면 돼요.</dd>
         <dt>칸을 잘못 눌렀을 때는 어떻게 하나요?</dt><dd>한 번 더 누르면 체크가 풀려요. 판을 처음 상태로 돌리려면 판 아래 '처음부터'를 누르면 됩니다.</dd>
@@ -259,7 +261,8 @@
 <div class="confetti" id="confetti" aria-hidden="true"></div>
 <canvas id="cardCanvas" width="1080" height="1350" aria-hidden="true" style="position:absolute;left:-9999px;top:0;width:1px;height:1px"></canvas>
 <script src="data.js?v=20261125c"></script>
-<script src="app.js?v=20261127a"></script>
+<script src="../assets/kakao-share.js?v=20261205a"></script>
+<script src="app.js?v=20261205b"></script>
 <script src="https://t1.kakaocdn.net/kas/static/ba.min.js" async></script>
 </body>
 </html>

@@ -29,8 +29,23 @@
     year: '',
     type: null,
     mode: 'mine',
-    busy: false
+    busy: false,
+    to: '',
+    greet: { name: '', phrase: 0 }
   };
+
+  /* 새해 인사 카드 — 고정 문구 네 개 */
+  var GREETINGS = [
+    '올해도 잘 부탁해',
+    '새해 복 많이 받아',
+    '2027년엔 좋은 일만 가득하길',
+    '올 한 해 고마웠어'
+  ];
+
+  /* 받는 사람 이름은 앞뒤 공백과 꾸밈 문자를 빼고 12자까지 */
+  function cleanName(v) {
+    return String(v || '').replace(/[<>]/g, '').replace(/\s+/g, ' ').trim().slice(0, 12);
+  }
 
   /* ───────── 화면 ───────── */
   var SCREENS = ['intro', 'quiz', 'result'];
@@ -114,6 +129,8 @@
     $('savePreview').hidden = true;
     $('bonusPanel').hidden = true;
     $('bonusBtn').setAttribute('aria-expanded', 'false');
+    $('greetPanel').hidden = true;
+    $('greetBtn').setAttribute('aria-expanded', 'false');
     $('statusMsg').textContent = '';
     show('result');
   }
@@ -158,6 +175,13 @@
     $('sharePanel').hidden = true;
     $('friendCta').hidden = !friend;
     $('topMode').textContent = friend ? '친구의 부적' : '내 부적';
+
+    /* &to= 로 열렸을 때: 맨 위에 누구에게 온 부적인지, 내 부적 뽑기 버튼을 가장 크게 */
+    var to = friend ? cleanName(state.to) : '';
+    $('result').classList.toggle('from-friend', !!to);
+    $('toNote').hidden = !to;
+    if (to) { $('toNote').textContent = to + '님에게 온 부적이에요'; }
+
     document.title = friend
       ? '친구의 2027 부적 카드 · ' + state.type.name
       : PAGE_TITLE;
@@ -168,6 +192,9 @@
     state.idx = 0;
     state.type = null;
     state.mode = 'mine';
+    state.to = '';
+    $('result').classList.remove('from-friend');
+    $('toNote').hidden = true;
     $('yearInput').value = state.year || '';
     syncYearUI();
     $('sharePanel').hidden = true;
@@ -182,6 +209,9 @@
   function beginQuiz() {
     if (state.mode === 'friend') {
       state.mode = 'mine';
+      state.to = '';
+      $('result').classList.remove('from-friend');
+      $('toNote').hidden = true;
       state.year = '';
       $('yearInput').value = '';
       syncYearUI();
@@ -216,11 +246,26 @@
     return String(location.href).split('#')[0].split('?')[0];
   }
 
-  function shareUrl() {
+  function shareUrl(toName) {
     if (!state.type) { return baseUrl(); }
     var u = baseUrl() + '?type=' + encodeURIComponent(state.type.id);
     if (D.validYear(state.year)) { u += '&y=' + state.year; }
+    var to = cleanName(toName);
+    if (to) { u += '&to=' + encodeURIComponent(to); }
     return u;
+  }
+
+  /* 카톡 미리보기 그림 — 유형별 1200×630 PNG(절대 주소) */
+  function shareImage(t) {
+    return 'https://soosoosupernova.github.io/2027-talisman/assets/share/' + t.id + '.png';
+  }
+
+  function kakaoShare(opts) {
+    if (typeof window.ssKakaoShare !== 'function') {
+      $('statusMsg').textContent = '카카오톡 공유를 불러오지 못했어요. 공유 버튼으로 링크를 복사해 주세요.';
+      return;
+    }
+    window.ssKakaoShare(opts);
   }
 
   function fallbackCopy(text) {
@@ -1053,6 +1098,84 @@
   }
 
   /* ───────── 이벤트 ───────── */
+  /* 새해 인사 카드 — 기존 카드 PNG 위에 받는 사람·인사 문구를 얹는다 (1080×1550) */
+  function drawGreetingCard(base, toName, phrase) {
+    var pad = 210;
+    var cv = document.createElement('canvas');
+    cv.width = base.width;
+    cv.height = base.height + pad;
+    var ctx = cv.getContext('2d');
+    ctx.textBaseline = 'alphabetic';
+    ctx.textAlign = 'center';
+    paintBg(ctx, cv.width, cv.height);
+
+    var head = toName
+      ? toName + '에게 보내는 2027 부적'
+      : '새해 인사로 보내는 2027 부적';
+    var size = 58;
+    var font = '700 ' + size + 'px ' + PIX;
+    while (size > 30) {
+      font = '700 ' + size + 'px ' + PIX;
+      ctx.font = font;
+      if (ctx.measureText(head).width <= 940) { break; }
+      size -= 2;
+    }
+    ctx.font = font;
+    ctx.fillStyle = INK;
+    ctx.fillText(head, 540, 104);
+
+    ctx.font = '400 34px ' + TXT;
+    ctx.fillStyle = PINK_DEEP;
+    ctx.fillText(phrase, 540, 166);
+
+    ctx.drawImage(base, 0, pad);
+    return cv;
+  }
+
+  function renderGreetPhrases() {
+    var box = $('greetPhrases');
+    box.innerHTML = '';
+    GREETINGS.forEach(function (p, i) {
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.setAttribute('role', 'radio');
+      b.setAttribute('aria-checked', i === state.greet.phrase ? 'true' : 'false');
+      b.setAttribute('data-i', String(i));
+      b.textContent = p;
+      box.appendChild(b);
+    });
+  }
+
+  function saveGreeting() {
+    if (state.busy || !state.type) { return; }
+    var t = state.type;
+    var btn = $('greetSaveBtn');
+    state.busy = true;
+    btn.disabled = true;
+    $('statusMsg').textContent = '인사 카드를 만드는 중이에요.';
+    $('savePreview').hidden = true;
+
+    var to = cleanName($('greetName').value);
+    state.greet.name = to;
+    var phrase = GREETINGS[state.greet.phrase] || GREETINGS[0];
+
+    Promise.all([loadImg(IMG + t.img), fontsReady(), loadImg(IMG + D.GUARDIAN.img)])
+      .then(function (res) {
+        var base = drawCard('card', t, res[0], res[2]);
+        var cv = drawGreetingCard(base, to, phrase);
+        return deliverCard(cv, '2027-talisman-greeting.png', '인사 카드를 저장했어요. (1080×1560)');
+      })
+      .catch(function () {
+        $('statusMsg').textContent = '카드를 만들지 못했어요. 한 번 더 눌러주세요.';
+      })
+      .then(function () {
+        state.busy = false;
+        btn.disabled = false;
+      });
+  }
+
+  renderGreetPhrases();
+
   $('startBtn').addEventListener('click', beginQuiz);
 
   $('yearInput').addEventListener('input', onYearInput);
@@ -1094,6 +1217,61 @@
     $('bonusBtn').setAttribute('aria-expanded', 'false');
   });
   $('shareBtn').addEventListener('click', openShare);
+
+  $('kakaoBtn').addEventListener('click', function () {
+    if (!state.type) { return; }
+    kakaoShare({
+      title: '2027 내 부적은 ' + state.type.name,
+      description: state.type.rx,
+      imageUrl: shareImage(state.type),
+      url: shareUrl(),
+      buttonTitle: '나도 내 부적 뽑기'
+    });
+  });
+
+  $('greetBtn').addEventListener('click', function () {
+    var open = $('greetPanel').hidden;
+    $('greetPanel').hidden = !open;
+    $('greetBtn').setAttribute('aria-expanded', open ? 'true' : 'false');
+    $('savePreview').hidden = true;
+    $('statusMsg').textContent = '';
+    if (open) {
+      try { $('greetPanel').scrollIntoView({ block: 'nearest', behavior: 'smooth' }); } catch (e) {}
+    }
+  });
+
+  $('greetPhrases').addEventListener('click', function (e) {
+    var el = e.target;
+    while (el && el !== this && el.tagName !== 'BUTTON') { el = el.parentNode; }
+    if (!el || el === this) { return; }
+    var i = parseInt(el.getAttribute('data-i'), 10);
+    if (isNaN(i)) { return; }
+    state.greet.phrase = i;
+    Array.prototype.forEach.call(this.querySelectorAll('button'), function (b, k) {
+      b.setAttribute('aria-checked', k === i ? 'true' : 'false');
+    });
+  });
+
+  $('greetName').addEventListener('input', function () {
+    var v = cleanName(this.value);
+    if (v !== this.value) { this.value = v; }
+    state.greet.name = v;
+  });
+
+  $('greetSaveBtn').addEventListener('click', saveGreeting);
+
+  $('greetKakaoBtn').addEventListener('click', function () {
+    if (!state.type) { return; }
+    var to = cleanName($('greetName').value);
+    state.greet.name = to;
+    kakaoShare({
+      title: (to ? to + '에게 보내는' : '새해 인사로 보내는') + ' 2027 부적',
+      description: GREETINGS[state.greet.phrase] || GREETINGS[0],
+      imageUrl: shareImage(state.type),
+      url: shareUrl(to),
+      buttonTitle: '나도 내 부적 뽑기'
+    });
+  });
   $('copyBtn').addEventListener('click', function () {
     copyText($('shareUrl').value).then(function (ok) {
       $('statusMsg').textContent = ok ? '공유 링크를 복사했어요.' : '위 칸을 길게 눌러 복사해 주세요.';
@@ -1112,7 +1290,7 @@
     var t = D.byId(q.get('type') || '');
     if (!t) { return null; }
     var y = String(q.get('y') || '').trim();
-    return { type: t, year: D.validYear(y) ? y : '' };
+    return { type: t, year: D.validYear(y) ? y : '', to: cleanName(q.get('to') || '') };
   }
 
   (function init() {
@@ -1122,6 +1300,7 @@
       state.year = link.year;
       $('yearInput').value = link.year;
       onYearInput();
+      state.to = link.to;
       paint(link.type);
       setMode('friend');
       return;

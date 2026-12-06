@@ -12,7 +12,7 @@
 <meta name="naver-site-verification" content="f83849ed129d8a7bb472decb1ec601e5314bb814">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="2026 연말 취향 결산">
-<meta property="og:title" content="2026년, 난 뭘 제일 좋아했을까? | 나의 취향 빙고">
+<meta property="og:title" content="내 2026 취향, 몇 % 겹치는지 눌러 볼래? | 나의 취향 빙고">
 <meta property="og:description" content="좋아하는 칩 4개만 골라도 빙고판이 나와요. 9개 이하면 3×3, 더 고르면 4×4 판이 되고, 링크를 보내면 친구와 취향 일치율·빙고 줄 수를 바로 볼 수 있어요.">
 <meta property="og:url" content="https://soosoosupernova.github.io/taste-bingo/">
 <meta property="og:image" content="https://soosoosupernova.github.io/taste-bingo/assets/og-image.png?v=20261125d">
@@ -21,7 +21,7 @@
 <meta property="og:image:alt" content="핑크 픽셀 도트 배경에 '2026년, 난 뭘 제일 좋아했을까?' 제목과 픽셀 고양이, 픽셀 아이콘이 든 3×3 파스텔 취향 빙고판이 놓인 2026 연말 취향 결산 카드">
 <meta property="og:locale" content="ko_KR">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="2026년, 난 뭘 제일 좋아했을까?">
+<meta name="twitter:title" content="내 2026 취향, 몇 % 겹치는지 눌러 볼래?">
 <meta name="twitter:description" content="올 한 해 손이 갔던 취향을 골라 3×3이나 4×4 빙고판을 만들고, 친구와 얼마나 통하는지 봐요.">
 <meta name="twitter:image" content="https://soosoosupernova.github.io/taste-bingo/assets/og-image.png?v=20261125d">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23FDE8F0'/%3E%3Crect x='5' y='5' width='10' height='10' fill='%23FFD1E2' stroke='%23C97A9B' stroke-width='2'/%3E%3Crect x='17' y='5' width='10' height='10' fill='%23FFF3C8' stroke='%23C97A9B' stroke-width='2'/%3E%3Crect x='5' y='17' width='10' height='10' fill='%23D6F2E4' stroke='%23C97A9B' stroke-width='2'/%3E%3Crect x='17' y='17' width='10' height='10' fill='%23E8DDFB' stroke='%23C97A9B' stroke-width='2'/%3E%3C/svg%3E">
@@ -30,7 +30,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/galmuri/dist/galmuri.css">
-<link rel="stylesheet" href="styles.css?v=20261127b">
+<link rel="stylesheet" href="styles.css?v=20261205a">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -94,6 +94,7 @@
 <!-- 애드센스: 사이트 승인·광고 단위가 붙기 전이라 로더 스크립트는 주석으로 둡니다. 다른 웹툴과 같은 방식으로 붙일 자리만 잡아둠.
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1054740103416682" crossorigin="anonymous"></script>
 -->
+<script src="../assets/analytics.js?v=20261205b" defer></script>
 </head>
 <body>
 <svg class="px-sheet" aria-hidden="true" focusable="false">
@@ -234,6 +235,7 @@
           <p class="sharebox-hint" id="shareHint">링크를 복사했어요. 붙여넣기로 보내주세요.</p>
         </div>
         <button class="btn ghost" id="cardBtn" type="button">📸 카드 저장(PNG)</button>
+        <button class="btn ghost" id="kakaoBtn" type="button">카톡으로 보내기</button>
         <button class="btn ghost" id="editBtn" type="button">취향 더 고르기</button>
       </div>
       <p class="status" id="boardStatus" role="status" aria-live="polite"></p>
@@ -253,7 +255,7 @@
 
     <!-- ============ 친구 참여 ============ -->
     <section class="screen" id="s-friend" aria-labelledby="friendTitle" hidden>
-      <p class="kicker">2026 연말 결산 · 친구 참여</p>
+      <p class="kicker" id="friendKicker">2026 연말 결산 · 친구 참여</p>
       <h2 id="friendTitle">친구의 2026 취향 빙고</h2>
       <p class="sub" id="friendSub">올 한 해, 우리는 얼마나 통했을까? 마음에 드는 칸을 톡톡 눌러보세요.</p>
       <div class="stats">
@@ -271,8 +273,17 @@
       </div>
       <p class="legend">✨ FREE 칸은 눌러서 체크할 수 있어요. 일치율에는 들어가지 않고, 빙고 줄에는 채워진 칸으로 들어가요. 한 줄에 친구가 누른 칸이 두 칸 이상 있고 나머지가 다 차면 빙고 1줄이에요.</p>
       <div class="actions">
-        <button class="btn primary" id="friendCard" type="button">📸 결과 카드 저장(PNG)</button>
+        <button class="btn primary" id="replyBtn" type="button">💌 결과를 답장으로 보내기</button>
+        <div class="sharebox" id="replyBox" hidden>
+          <label for="replyNick">답장에 적을 내 이름 (선택)</label>
+          <input id="replyNick" type="text" maxlength="12" placeholder="비워 두면 '친구'로 보여요" autocomplete="off">
+          <label for="replyUrl" class="reply-url-label">답장 링크</label>
+          <input id="replyUrl" type="text" readonly aria-describedby="replyHint">
+          <p class="sharebox-hint" id="replyHint">링크를 보내면 내가 누른 칸과 일치율이 그대로 보여요.</p>
+        </div>
         <button class="btn ghost" id="mineBtn" type="button">✨ 내 취향 빙고도 만들기</button>
+        <button class="btn ghost" id="friendCard" type="button">📸 결과 카드 저장(PNG)</button>
+        <button class="btn ghost" id="kakaoReplyBtn" type="button">카톡으로 보내기</button>
       </div>
       <p class="status" id="friendStatus" role="status" aria-live="polite"></p>
       <div class="save-preview" id="friendPreview" hidden>
@@ -362,6 +373,7 @@
 <div class="confetti" id="confetti" aria-hidden="true"></div>
 <canvas id="cardCanvas" width="1080" height="1350" aria-hidden="true" style="position:absolute;left:-9999px;top:0;width:1px;height:1px"></canvas>
 <script src="data.js?v=20261125a"></script>
-<script src="app.js?v=20261127a"></script>
+<script src="../assets/kakao-share.js?v=20261205a"></script>
+<script src="app.js?v=20261205b"></script>
 </body>
 </html>
