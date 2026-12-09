@@ -3,10 +3,12 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>2026 마음 연말정산</title>
-<meta name="description" content="마음세무서에 올 한 해를 신고하고, 나만의 연말정산 결과 통지서를 받아 보세요.">
+<meta name="description" content="2026년 한 해를 11개 문항으로 돌아보고 마음 연말정산 결과 통지서를 받아 보는 무료 도구. 이름·답은 서버로 보내지 않고 브라우저에만 저장되며, 통지서는 PNG 카드나 A4 PDF로 저장할 수 있어요.">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="https://soosoosupernova.github.io/2026-wrap/">
 <meta property="og:type" content="website">
 <meta property="og:title" content="2026 마음 연말정산">
-<meta property="og:description" content="마음세무서에 올 한 해를 신고하고, 나만의 연말정산 결과 통지서를 받아 보세요.">
+<meta property="og:description" content="한 해를 11개 문항으로 돌아보고, 마음 연말정산 결과 통지서로 정리해 보세요.">
 <meta property="og:url" content="https://soosoosupernova.github.io/2026-wrap/">
 <meta property="og:image" content="https://soosoosupernova.github.io/2026-wrap/og.png">
 <meta property="og:image:width" content="1200">
@@ -233,7 +235,99 @@ main{max-width:560px;margin:0 auto;padding:18px 14px 30px}
 
 @media print{*{-webkit-print-color-adjust:exact;print-color-adjust:exact}body{background:#fff;padding:0}.menubar,.taskbar,.actions,.tools,.result-privacy,.confirm,.edit-link,.nt-edit,.nt-nameform,.sheet,.inapp,.alert{display:none!important}main{padding:0;max-width:none}main>.view{display:none!important}main>#result{display:block!important}.nt,.qcard{break-inside:avoid}}
 @media(max-width:380px){main{padding:14px 10px 24px}.desk>*{width:56px}.cover-title{font-size:22px}.question{font-size:20px}.option{font-size:13px}.nt{--rs:13.5px}.tabs span{padding:4px 6px;font-size:12px}}
-</style></head>
+</style><style>
+.info{max-width:560px;margin:22px auto 34px;padding:0 14px}
+.info .wb{padding:16px 16px 18px}
+.info h2{font:16px/1.5 'Jua',sans-serif;font-weight:normal;color:var(--ink);margin:22px 0 8px;letter-spacing:0}
+.info h2:first-child{margin-top:4px}
+.info h3{font:bold 14px/1.6 'GalmuriE','Galmuri11','Jua',sans-serif;color:var(--ink);margin:16px 0 4px}
+.info p,.info li{font-size:13.5px;line-height:1.9;color:var(--ink);margin:0 0 8px;word-break:keep-all}
+.info ul{margin:6px 0 4px;padding-left:18px}
+.info li{margin-bottom:5px}
+.info a{color:#3d63a8;text-underline-offset:2px}
+@media print{.info{display:none!important}}
+</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "name": "2026 마음 연말정산",
+      "alternateName": "마음 연말정산",
+      "url": "https://soosoosupernova.github.io/2026-wrap/",
+      "applicationCategory": "LifestyleApplication",
+      "operatingSystem": "Any (웹 브라우저)",
+      "inLanguage": "ko",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "KRW"
+      },
+      "description": "한 해를 문항 11개로 돌아보고 마음 연말정산 결과 통지서를 만드는 무료 도구. 고른 키워드와 메모가 통지서와 상세 내역으로 정리되고, 공유 카드(PNG)와 A4 PDF로 저장할 수 있습니다. 이름과 답은 서버로 보내지 않고 브라우저 안에서만 처리됩니다.",
+      "isAccessibleForFree": true,
+      "publisher": {
+        "@id": "https://soosoosupernova.github.io/#org"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "이름을 꼭 넣어야 하나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "아니요. 비워 두면 '나의 연말정산'으로 통지서가 나와요. 결과를 본 다음 통지서의 연필 버튼을 눌러 이름을 바꿀 수도 있어요."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "카카오톡 안에서 열었더니 저장이 안 돼요.",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "카카오톡이나 인스타그램 안의 브라우저는 파일 내려받기를 막는 경우가 있어요. 시작 화면에 안내가 뜨면 '다른 브라우저로 열기'를 누르거나, 만들어진 이미지를 길게 눌러 사진에 저장해 주세요."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "작성한 내용이 사라졌어요.",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "브라우저 데이터를 지웠거나 시크릿 창으로 열었다면 남아 있지 않아요. 일반 창으로 다시 열면 마지막으로 답한 문항부터 이어져요."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "같은 문항인데 결과가 사람마다 다른가요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "환급 예정 항목과 도장은 넣은 이름과 날짜로 정해져요. 그래서 같은 날 같은 이름이면 늘 같은 결과가 나오고, 이름이 다르면 달라져요."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "수수수 웹툴",
+          "item": "https://soosoosupernova.github.io/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "2026 마음 연말정산",
+          "item": "https://soosoosupernova.github.io/2026-wrap/"
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
 <body>
 <div class="menubar"><b><span data-px="heart" data-s="2"></span>MAEUM OS</b><span id="today"></span></div>
 <main>
@@ -302,6 +396,49 @@ main{max-width:560px;margin:0 auto;padding:18px 14px 30px}
 </section>
 
 </main>
+<footer class="info" id="about">
+<div class="win">
+  <div class="wt butter">README · 이 도구에 대하여<span class="dots"><i></i><i></i><i></i></span></div>
+  <div class="wb info-body">
+    <h2>2026 마음 연말정산은 무엇인가요</h2>
+    <p>한 해를 문항 열한 개로 돌아보고, 그 답을 연말정산 통지서 모양의 결과로 정리해 주는 도구예요. 회사에서 받는 연말정산 서류와 생김새만 닮았을 뿐 세금이나 소득과는 관계가 없어요. 올해 무엇이 가장 기뻤는지, 무엇을 덜 신경 쓰고 싶은지처럼 스스로에게 묻기 어려운 질문을 서류 형식에 얹어, 부담 없이 답할 수 있게 만들었어요.</p>
+    <p>문항은 열한 개, 답하는 데 3분쯤 걸려요. 답하지 않은 문항이 있어도 다음으로 넘어가면 되고, 중간에 창을 닫아도 브라우저에 적어 둔 데까지 남아 있어 나중에 이어서 할 수 있어요.</p>
+
+    <h2>결과 통지서에는 무엇이 찍히나요</h2>
+    <p>마지막 문항을 넘기면 결과 통지서가 나와요. 앞에서 고른 키워드가 항목별 내역으로 정리되고, 신고인 칸과 직인에는 넣은 이름이나 닉네임이 들어가요. 합계는 365일로 찍히고, 환급 예정 칸에는 &lsquo;늦잠 한 번&rsquo;, &lsquo;일정 없는 하루&rsquo; 같은 항목이 이름과 날짜로 정해져 들어가요. 같은 이름과 같은 날 다시 열면 같은 결과가 나오고, 이름이 다르면 다른 조합이 나와요. 점수를 매기거나 사람끼리 줄을 세우는 결과는 없어요.</p>
+    <p>통지서는 화면에서 그대로 볼 수 있고, 공유 카드(1080&times;1920 PNG)로 저장하거나 상세 내역까지 A4 PDF 한 파일로 묶어 내려받을 수 있어요. 인쇄 창을 열어 종이로 뽑아도 서식이 깨지지 않게 맞춰 두었어요.</p>
+
+    <h2>이렇게 답하면 좋아요</h2>
+    <ul>
+      <li>정답은 없어요. 잘한 일이 잘 떠오르지 않으면 별일 없이 지나간 하루를 떠올려도 괜찮아요.</li>
+      <li>한 문항에서 여러 개를 골라도 돼요. 고른 개수는 통지서의 &lsquo;선택한 키워드&rsquo; 숫자로만 쓰여요.</li>
+      <li>메모를 남기면 상세 내역에 그대로 들어가요. 문항마다 150자까지 적을 수 있어요.</li>
+      <li>그 문항이 나와 상관없으면 그냥 다음으로 넘어가면 돼요. 비워 둔 항목은 통지서와 PDF에서 빠져요.</li>
+    </ul>
+
+    <h2>저장과 개인정보</h2>
+    <p>이름과 답은 서버로 보내지 않아요. 이 브라우저의 저장소(localStorage)에만 남고, &lsquo;처음부터 다시&rsquo;를 누르거나 브라우저 데이터를 지우면 사라져요. 내려받은 이미지와 PDF는 이 기기에서 바로 만들어져 어디에도 올라가지 않아요. 자세한 내용은 <a href="../privacy.html">개인정보처리방침</a>에 적어 두었어요.</p>
+
+    <h2>자주 묻는 질문</h2>
+    <h3>이름을 꼭 넣어야 하나요?</h3>
+    <p>아니요. 비워 두면 &lsquo;나의 연말정산&rsquo;으로 통지서가 나와요. 결과를 본 다음 통지서의 연필 버튼을 눌러 이름을 바꿀 수도 있어요.</p>
+    <h3>카카오톡 안에서 열었더니 저장이 안 돼요.</h3>
+    <p>카카오톡이나 인스타그램 안의 브라우저는 파일 내려받기를 막는 경우가 있어요. 시작 화면에 안내가 뜨면 &lsquo;다른 브라우저로 열기&rsquo;를 누르거나, 만들어진 이미지를 길게 눌러 사진에 저장해 주세요.</p>
+    <h3>작성한 내용이 사라졌어요.</h3>
+    <p>브라우저 데이터를 지웠거나 시크릿 창으로 열었다면 남아 있지 않아요. 일반 창으로 다시 열면 마지막으로 답한 문항부터 이어져요.</p>
+    <h3>같은 문항인데 결과가 사람마다 다른가요?</h3>
+    <p>환급 예정 항목과 도장은 넣은 이름과 날짜로 정해져요. 그래서 같은 날 같은 이름이면 늘 같은 결과가 나오고, 이름이 다르면 달라져요.</p>
+
+    <h2>함께 쓰면 좋은 도구</h2>
+    <ul>
+      <li><a href="../">수수수 웹툴 전체 보기</a> &mdash; 연차 계산기, 생년월일 수비학 계산기, 관계 패턴 리포트까지 아홉 가지 도구를 모아 두었어요.</li>
+      <li><a href="../taste-bingo/">2026 나의 취향 빙고</a> &mdash; 좋아하는 것을 골라 판을 만들고 친구와 취향을 맞춰 보는 도구예요. 연말 모임에서 꺼내 쓰기 좋아요.</li>
+      <li><a href="../winter-bingo/">겨울취향표</a> &mdash; 좋아하는 겨울 장면 열여섯 개를 4&times;4 표로 채우는 도구예요.</li>
+    </ul>
+  </div>
+</div>
+</footer>
+
 <div class="taskbar"><button class="st" id="taskStart"><span data-px="heart" data-s="2"></span>start</button><span class="task" id="taskName">START_2026.EXE</span><span class="clock" id="clock"></span></div>
 <div id="shareCard" aria-hidden="true"></div>
 <div class="sheet" id="saveSheet" hidden role="dialog" aria-modal="true" aria-labelledby="sheetTitle">
