@@ -9,6 +9,7 @@
 | --- | --- | --- | --- |
 | 겨울취향표 · 겨울 빙고 | 좋아하는 겨울의 순간 16개를 4×4 판에 채우고, 한 줄이 다 차면 빙고. 완성한 판은 링크로 보내거나 PNG 카드로 저장. | https://soosoosupernova.github.io/winter-bingo/ | `winter-bingo/` |
 | 2026 나의 취향 빙고 | 올 한 해 손이 갔던 음식·노래·장소·배달·소비템·무드를 9개 주제에서 골라 빙고판으로. 링크를 보내면 친구와 취향 일치율을 확인. | https://soosoosupernova.github.io/taste-bingo/ | `taste-bingo/` |
+| 2026 마음 연말정산 | 올 한 해를 마음세무서에 신고하는 11문항에 답하면 직인 찍힌 결과 통지서가 나오고, 공유 카드 PNG와 전체 기록 PDF로 저장. | https://soosoosupernova.github.io/2026-wrap/ | `2026-wrap/` |
 | 2027 나만의 부적 카드 | 네 번 고르면 열여섯 동물 유형 가운데 내 부적이 나오고, 태어난 해를 넣으면 띠별 2027 사주 한 줄과 오행 컬러가 카드에 붙음. | https://soosoosupernova.github.io/2027-talisman/ | `2027-talisman/` |
 | 생년월일 수비학 리포트 | 생일만 고르면 운명 수(1~9, 마스터 수 11·22·33)와 2027년 개인년수 흐름이 나오고, 이어서 타로 카드 3장을 뽑음. | https://soosoosupernova.github.io/destiny-number/ | `destiny-number/` |
 | 연차 정산 계산기 | 입사일과 퇴사 예정일로 근로기준법 제60조 기준 법정 연차와 미사용 연차수당을 계산하고, 회사가 알려 준 잔여 연차와의 차액을 비교. | https://soosoosupernova.github.io/leave-calculator/ | 별도 저장소 `leave-calculator`에서 배포 |
