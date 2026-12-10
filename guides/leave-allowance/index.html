@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>연차수당 계산법 — 입사일 기준·회계연도 기준 차이와 예시 3가지</title>
+<meta name="description" content="연차수당 계산식과 1일 통상임금 계산법을 정리했습니다. 209시간 환산, 입사일 기준과 회계연도 기준의 연차 발생일, 퇴사 시 미사용 연차 정산, 사용촉진까지 실제 금액 예시로 확인하세요.">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="https://soosoosupernova.github.io/guides/leave-allowance/">
+<meta name="theme-color" content="#f7f7fb">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="수수수 웹툴">
+<meta property="og:title" content="연차수당 계산법 — 입사일 기준·회계연도 기준 차이와 예시 3가지">
+<meta property="og:description" content="연차수당은 남은 일수 × 1일 통상임금입니다. 209시간 환산, 두 기준의 차이, 퇴사 정산까지 예시로 정리했어요.">
+<meta property="og:url" content="https://soosoosupernova.github.io/guides/leave-allowance/">
+<meta property="og:image" content="https://soosoosupernova.github.io/og-image.png">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+:root{--bg:#f7f7fb;--ink:#242338;--soft:#625f76;--mute:#726E85;--line:#e8e6f0;--purple-text:#6A47E0;
+  --font:'Pretendard Variable',Pretendard,-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo',sans-serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.78 var(--font);letter-spacing:-.01em;word-break:keep-all;overflow-wrap:break-word}
+a{color:var(--purple-text)}
+:focus-visible{outline:3px solid #6040d0;outline-offset:3px;border-radius:8px}
+.shell{max-width:720px;margin:0 auto;padding:0 22px 80px}
+.top{display:flex;justify-content:space-between;align-items:center;padding:22px 0 16px;border-bottom:1px solid var(--line);font-size:13px;gap:12px}
+.brand{font-weight:750;font-size:15px;text-decoration:none}
+.top nav{display:flex;gap:16px}
+.top nav a{color:var(--mute);text-decoration:none}
+.crumb{font-size:12.5px;color:var(--mute);margin:22px 0 0}
+.crumb a{color:var(--mute);text-decoration:none}
+h1{font-size:clamp(26px,4.4vw,34px);line-height:1.34;letter-spacing:-.035em;margin:12px 0 8px}
+.meta{font-size:13px;color:var(--mute);margin:0 0 18px}
+h2{font-size:19px;letter-spacing:-.025em;margin:38px 0 10px;scroll-margin-top:16px}
+h3{font-size:16px;letter-spacing:-.02em;margin:22px 0 6px}
+p,li{font-size:15px;color:var(--soft)}
+ul,ol{padding-left:20px}
+li{margin-bottom:7px}
+.lead{font-size:16px;color:var(--soft)}
+.card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px 20px;margin:16px 0}
+.card p:last-child{margin-bottom:0}
+.formula{background:#f3f0ff;border:1px solid #ded5ff;border-radius:16px;padding:18px 20px;margin:20px 0}
+.formula p{margin:0 0 6px;color:#40366a;font-size:15px}
+.formula b{display:block;font-size:16px;color:#2f2555}
+.formula small{display:block;margin-top:8px;font-size:12.5px;color:#625f76}
+.table-wrap{overflow-x:auto;margin:18px 0;border:1px solid var(--line);border-radius:14px;background:#fff}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{padding:11px 14px;text-align:left;border-bottom:1px solid var(--line)}
+th{background:#faf9ff;font-weight:700;font-size:13px;color:var(--ink)}
+tr:last-child td{border-bottom:0}
+.cap{font-size:12.5px;color:var(--mute);margin:-8px 0 18px}
+.note{font-size:13.5px;color:var(--mute);border-left:3px solid var(--line);padding:2px 0 2px 12px;margin:16px 0}
+.example{background:#fff;border:1px solid var(--line);border-radius:16px;padding:20px 22px;margin:18px 0}
+.example h3{margin-top:0}
+.example .given{font-size:13.5px;color:var(--mute);margin:0 0 12px}
+.calc{list-style:none;padding:0;margin:0}
+.calc li{font-size:14.5px;padding:8px 0;border-bottom:1px dashed var(--line);margin:0}
+.calc li:last-child{border-bottom:0;font-weight:700;color:var(--ink)}
+.cta{display:inline-flex;align-items:center;gap:8px;padding:13px 18px;border-radius:13px;background:#6A47E0;color:#fff;font-weight:700;text-decoration:none;margin:6px 0 0}
+.toc{background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px 18px 12px;margin:18px 0 4px}
+.toc>b{display:block;font-size:12.5px;color:var(--mute);letter-spacing:.02em;margin-bottom:4px}
+.toc ol{list-style:none;margin:0;padding:0;counter-reset:toc}
+.toc li{margin:0;padding:0;font-size:14.5px;line-height:1.95}
+.toc li a{color:var(--ink);text-decoration:none;display:block}
+.toc li a::before{counter-increment:toc;content:counter(toc) ". ";color:var(--mute)}
+.toc li a:hover{color:var(--purple-text)}
+.acc{border:1px solid var(--line);border-radius:12px;background:#fff;margin:10px 0}
+.acc>summary{list-style:none;cursor:pointer;padding:14px 16px;min-height:44px;display:flex;align-items:center;justify-content:space-between;gap:10px;font:700 15px/1.5 var(--font);letter-spacing:-.02em;color:var(--ink)}
+.acc>summary::-webkit-details-marker{display:none}
+.acc>summary::after{content:"▾";color:var(--mute);font-size:12px;flex:none;transition:transform .15s ease}
+.acc[open]>summary::after{transform:rotate(180deg)}
+.acc-body{padding:2px 16px 14px}
+.acc-body p{font-size:14.5px;line-height:1.85;margin:0}
+.acc-body p+p{margin-top:8px}
+.cta-line{margin:22px 0 0;padding:14px 18px;background:#f3f0ff;border:1px solid #ded5ff;border-radius:14px;font-size:14.5px;color:#40366a}
+.cta-line a{font-weight:700}
+.to-top{position:fixed;right:12px;bottom:12px;z-index:20;display:inline-flex;align-items:center;gap:4px;padding:8px 12px;min-height:44px;border-radius:999px;background:rgba(255,255,255,.94);backdrop-filter:blur(4px);border:1px solid var(--line);box-shadow:0 4px 14px rgba(45,35,90,.08);font-size:12.5px;color:var(--mute);text-decoration:none}
+@media print{.to-top{display:none}}
+.foot{border-top:1px solid var(--line);margin-top:46px;padding-top:22px;font-size:12px;color:var(--mute)}
+.foot-links{display:flex;flex-wrap:wrap;gap:6px 16px;margin-bottom:10px}
+.foot a{text-decoration:none;color:var(--purple-text)}
+</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": "연차수당 계산법 — 입사일 기준·회계연도 기준 차이와 예시 3가지",
+      "url": "https://soosoosupernova.github.io/guides/leave-allowance/",
+      "inLanguage": "ko",
+      "datePublished": "2026-12-10",
+      "dateModified": "2026-12-10",
+      "description": "연차수당 계산식과 209시간 환산, 입사일 기준과 회계연도 기준의 차이, 퇴사 정산 예시를 근로기준법 제60조·제61조와 대법원 판례, 행정해석 기준으로 정리했습니다.",
+      "author": { "@id": "https://soosoosupernova.github.io/#org" },
+      "publisher": { "@id": "https://soosoosupernova.github.io/#org" },
+      "mainEntityOfPage": { "@type": "WebPage", "@id": "https://soosoosupernova.github.io/guides/leave-allowance/" }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "딱 1년만 근무하고 퇴사하면 연차수당은 며칠분인가요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "최초 1년 동안 매달 개근했다면 최대 11일분이에요. 15일은 최초 1년간의 근로를 마친 다음 날 발생하는데, 그날 근로관계가 이미 끝났다면 발생하지 않아요. 1년을 넘겨 근무하면 그때부터 출근율과 근속연수에 따라 15일이 발생할 수 있어요." }
+        },
+        {
+          "@type": "Question",
+          "name": "회계연도 기준으로 연차를 받았는데 퇴사하면 수당은 어떻게 정산되나요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "회계연도 기준으로 부여한 연차와 입사일 기준으로 발생한 법정 연차를 비교해요. 회계연도 기준이 더 적으면 부족한 일수를 보충해 정산하고, 더 많으면 그 일수를 인정하는 것이 원칙이에요. 취업규칙에 퇴직 시 입사일 기준으로 재산정한다는 규정이 있는지는 따로 확인해야 해요." }
+        },
+        {
+          "@type": "Question",
+          "name": "연차수당은 언제 지급되나요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "연차휴가 청구권이 소멸한 다음 날에 미사용수당이 발생하고, 보통 그달 임금 지급일에 함께 지급돼요. 퇴직으로 발생한 수당은 임금 등과 함께 원칙적으로 퇴직일로부터 14일 이내에 지급하고, 특별한 사정이 있으면 당사자 간 합의로 지급기일을 늘릴 수 있어요. 받지 못한 연차수당은 임금채권이라 3년 동안 청구할 수 있어요." }
+        },
+        {
+          "@type": "Question",
+          "name": "5인 미만 사업장에서도 연차수당을 받을 수 있나요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "연차휴가 규정은 원칙적으로 상시 근로자 5명 이상 사업장에 적용돼요(제11조). 5인 미만이면 법정 연차가 적용되지 않아 근로기준법상 연차수당을 청구하기 어렵고, 근로계약서나 취업규칙에 정한 휴가 규정을 따르게 돼요. 4주 평균 1주 소정근로시간이 15시간 미만인 근로자도 제18조 제3항에 따라 연차휴가 규정이 적용되지 않아요." }
+        },
+        {
+          "@type": "Question",
+          "name": "알바나 단시간 근로자도 계산식이 같나요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "계산식은 같고 기준 시간이 줄어들어요. 주 40시간·1일 8시간 대신 실제 소정근로시간에 비례해 연차를 시간 단위로 부여하고, 1일 통상임금 대신 시간급 통상임금에 남은 휴가 시간을 곱해 계산해요. 주 20시간 근무자라면 같은 출근율 요건을 채웠을 때 15일에 해당하는 시간이 통상근로자의 절반이 돼요." }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "수수수 웹툴", "item": "https://soosoosupernova.github.io/" },
+        { "@type": "ListItem", "position": 2, "name": "연차수당 계산법", "item": "https://soosoosupernova.github.io/guides/leave-allowance/" }
+      ]
+    }
+  ]
+}
+</script>
+<script src="../../assets/analytics.js?v=20261205b" defer></script>
+</head>
+<body>
+<main class="shell" id="top">
+  <div class="top">
+    <a class="brand" href="../../">수수수 웹툴</a>
+    <nav><a href="../../">도구 모음</a><a href="../../about.html">소개</a><a href="../../privacy.html">개인정보</a></nav>
+  </div>
+
+  <p class="crumb"><a href="../../">도구 모음</a> &rsaquo; 연차수당 계산법</p>
+  <h1>연차수당 계산법 — 입사일 기준과 회계연도 기준, 예시 3가지</h1>
+  <p class="meta">2026년 12월 10일 정리 · 근로기준법 제60조·제61조, 대법원 판례와 고용노동부 행정해석 기준</p>
+
+  <p class="lead">연차수당은 <b>남은 연차 일수 × 1일 통상임금</b>이에요. 1일 통상임금은 <b>월 통상임금을 209시간으로 나눈 값에 8시간을 곱해</b> 구하고, 남은 일수는 회사가 <b>입사일 기준</b>과 <b>회계연도 기준</b> 중 무엇으로 세는지에 따라 달라져요. 숫자가 애매하면 아래 계산기로 바로 확인할 수 있어요.</p>
+
+  <div class="card">
+    <p>입사일과 퇴사 예정일, 이미 사용한 연차 일수와 함께 <b>통상임금에 해당하는 세전 월급</b>(기본급과 정기적·일률적으로 지급되는 고정 수당)을 넣으면, 계산기가 209시간 기준으로 1일 통상임금과 미사용 수당을 구해 줘요. 연봉으로 넣으면 12로 나눠 월 금액으로 환산해 계산해요. 연장근로수당처럼 통상임금에서 빠지는 항목이 섞여 있으면 실제 금액과 차이가 날 수 있어요.</p>
+    <a class="cta" href="../../leave-calculator/">연차 정산 계산기로 계산하기</a>
+  </div>
+
+  <nav class="toc" aria-labelledby="tocTitle">
+    <b id="tocTitle">이 글에서 확인할 것</b>
+    <ol>
+      <li><a href="#formula">계산식 두 줄과 209시간</a></li>
+      <li><a href="#days">내 연차가 며칠인지</a></li>
+      <li><a href="#standard">입사일 기준 vs 회계연도 기준</a></li>
+      <li><a href="#examples">예시 세 가지</a></li>
+      <li><a href="#promotion">수당을 못 받는 경우</a></li>
+      <li><a href="#faq">자주 묻는 질문</a></li>
+      <li><a href="#checklist">회사에 물어보기 전에</a></li>
+    </ol>
+  </nav>
+
+  <h2 id="formula">1. 계산식은 두 줄이에요</h2>
+  <div class="formula">
+    <b>연차수당 = 1일 통상임금 × 미사용 연차일수</b>
+    <b style="margin-top:14px">1일 통상임금 = (월 통상임금 ÷ 209) × 8시간</b>
+    <p style="margin-top:10px;font-size:13.5px">주 40시간·1일 8시간 근무 기준이에요.</p>
+    <small>209시간은 주 40시간 근무에 주휴 8시간을 더한 주 48시간을 월 단위로 환산한 값이에요(약 208.57시간). 반올림해 209시간을 쓰고, 근로시간이 다르면 이 분모도 달라져요.</small>
+  </div>
+  <p>여기서 헷갈리기 쉬운 지점이 세 가지 있어요.</p>
+  <ul>
+    <li><b>실제 근무 시간이 아니라 소정근로시간을 써요.</b> 연장근로를 많이 한 달이어도 그 사실만으로 연차수당이 늘지 않아요. 하루 8시간 일하는 사람은 늘 8시간으로 계산해요.</li>
+    <li><b>월급 전액이 아니라 통상임금이에요.</b> 통상임금은 소정근로의 대가로 정기적이고 일률적으로 지급하기로 정한 임금이에요. 2024년 12월 대법원 전원합의체 판결 이후에는 매달 금액이 똑같아야 한다는 이른바 고정성 요건이 빠졌어요. 그래서 수당의 이름이나 매달 같은 금액인지만 보고 넣고 빼지 말고, 지급 조건과 성격을 함께 봐야 해요.</li>
+    <li><b>언제의 임금으로 계산하느냐도 정해져 있어요.</b> 사용기간이 끝나 휴가청구권이 사라지는 시점의 통상임금이 기준이에요. 회계연도 기준으로 2025년 1월 1일에 부여한 연차를 그해 12월 31일까지 다 쓰지 못했다면, 그 시점의 통상임금으로 계산해 보통 다음 임금 지급일에 함께 받아요. 입사일 기준이라면 연차마다 발생일이 달라서 사용기간이 끝나는 날도 각각 달라져요. 연차를 다음 해로 넘겨 쓰기로 노사가 합의했다면 그 기준을 따로 확인해요.</li>
+  </ul>
+  <p>어떤 수당이 들어가는지도 자주 걸리는 부분이에요. 판단 기준을 정리하면 이래요.</p>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>임금 항목</th><th>살펴볼 점</th></tr></thead>
+      <tbody>
+        <tr><td>기본급</td><td>통상임금에 들어가요.</td></tr>
+        <tr><td>직책수당·직무수당</td><td>소정근로의 대가로 정기적이고 일률적으로 지급됐는지 확인해요.</td></tr>
+        <tr><td>식대</td><td>소정근로의 대가로 정기적·일률적으로 지급되는지, 실제 비용을 보전하는 성격인지 확인해요.</td></tr>
+        <tr><td>정기상여금</td><td>지급 조건과 소정근로 대가성을 따져요.</td></tr>
+        <tr><td>실적 연동 성과급</td><td>지급 조건과 산정 방식에 따라 판단이 갈려요. 일률적으로 빠진다고 보기는 어려워요.</td></tr>
+        <tr><td>연장근로수당</td><td>소정근로시간을 넘겨 일한 대가라 통상임금에서 빠져요.</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="cap">실제 금액은 급여명세서의 항목과 지급 조건으로 확인해야 해요. 세전 금액을 기준으로 계산하고, 계산 결과는 세전 금액이에요.</p>
+  <p>근로기준법 제60조 제5항은 연차휴가 기간에 대해 취업규칙 등에서 정하는 통상임금 또는 평균임금을 지급하도록 규정해요. 회사의 취업규칙이나 단체협약이 어느 쪽을 기준으로 정했는지 확인하고, 별도 규정이 없다면 통상임금으로 판단해요. 평균임금은 퇴직금을 계산할 때 쓰는 값이라, 두 값을 섞으면 금액이 어긋나요.</p>
+
+  <h2 id="days">2. 먼저 내 연차가 며칠인지 확인해요</h2>
+  <p>계산식에 넣을 미사용 일수를 알려면 발생 일수부터 알아야 해요. 근로기준법 제60조가 정한 기본값은 이래요.</p>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr><th>계속 근로 기간</th><th>발생 연차</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>1년 미만</td><td>1개월 개근할 때마다 1일(최대 11일)</td></tr>
+        <tr><td>1년</td><td>15일</td></tr>
+        <tr><td>2년</td><td>15일</td></tr>
+        <tr><td>3년</td><td>16일</td></tr>
+        <tr><td>5년</td><td>17일</td></tr>
+        <tr><td>10년</td><td>19일</td></tr>
+        <tr><td>15년</td><td>22일</td></tr>
+        <tr><td>20년</td><td>24일</td></tr>
+        <tr><td>21년 이상</td><td>25일(한도)</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="cap">표의 일수는 그 근속연수를 채운 다음 날 발생하는 연차예요. 3년 이상이면 최초 1년을 넘는 계속 근로 연수 2년마다 1일씩 더하고, 모두 합쳐 25일이 한도예요.<br>근거: 1년 미만은 제60조 제2항, 1년 이상은 제1항, 3년 이상 가산은 제4항이에요. 1년 이상 근무했어도 그 1년간 출근율이 80%에 못 미치면 1년 미만과 같은 방식(1개월 개근당 1일, 최대 11일)으로 발생해요.</p>
+  <p>출근율 80%는 소정근로일 가운데 실제로 출근한 날의 비율로 따져요. 업무상 부상이나 질병으로 휴업한 기간, 출산전후휴가, 육아휴직, 육아기 근로시간 단축 기간처럼 법에서 정한 기간은 출근한 것으로 보고 출근율을 계산해요(제60조 제6항). 이 기간을 빼고 계산하면 80%가 안 되는 것처럼 보일 수 있으니, 쉰 기간이 있다면 함께 확인해 보세요.</p>
+  <p>1년 미만에 생긴 연차는 사용기간이 조금 달라요. 1년 이상 근로자의 연차는 발생일부터 1년 안에 써야 하지만, 매달 개근으로 생긴 연차는 최초 1년의 근로가 끝날 때까지 쓰면 돼요.</p>
+
+  <h2 id="standard">3. 입사일 기준과 회계연도 기준은 여기서 갈라져요</h2>
+  <p>원칙은 간단해요. 출근율을 따지는 기간의 시작일, 그러니까 기산일은 <b>근로자 개인의 입사일</b>이에요. 입사일 기준으로는 최초 1년간의 근로를 마친 다음 날 15일이 생기고, 그 뒤로도 1년마다 같은 방식으로 계산해요.</p>
+  <p>여기서 놓치기 쉬운 게 하나 있어요. 15일은 1년간의 근로를 마친 다음 날 발생하기 때문에, 정확히 1년만 일하고 그날 퇴사하면 15일은 생기지 않아요. 이 경우 최초 1년 동안 매달 개근해 쌓인 최대 11일이 전부예요. 1년간의 근로를 마친 다음 날에도 근로관계가 이어져야 15일이 발생해요.</p>
+  <p>회계연도 기준은 이 시작일을 모든 근로자에게 1월 1일로 맞추는 방식이에요. 취업규칙이나 단체협약으로 정하면 쓸 수 있고, 대신 <b>근로자에게 불리하지 않게</b> 부여해야 해요. 실무에서는 이렇게 처리해요.</p>
+  <ul>
+    <li><b>중도 입사자:</b> 입사한 해에는 일할로 계산하고, 다음 해 1월 1일에 15일 × (그해 재직일수 ÷ 365)만큼 부여해요. 7월 1일 입사라면 재직일수 184일이라 7.56일이 나와요.</li>
+    <li><b>1년 미만 월 단위 연차:</b> 회계연도 기준을 쓰더라도 1개월 개근마다 생기는 연차(최대 11일)는 따로 발생해요. 1월 입사자가 매달 개근하면 최초 1년 동안 최대 11일이 쌓여요.</li>
+    <li><b>퇴사할 때:</b> 회계연도 기준으로 부여한 연차와 입사일 기준으로 발생한 법정 연차를 비교해요. 회계연도 기준이 더 적으면 부족한 일수를 채워 정산하고, 더 많으면 그 일수를 인정하는 것이 원칙이에요.</li>
+  </ul>
+  <p>그래서 같은 회사, 같은 근속이라도 어느 기준을 쓰느냐에 따라 연말에 남은 일수가 달라지고, 그만큼 수당도 달라져요. 회계연도 기준은 연차가 1월에 한꺼번에 생기는 대신, 해 중간에 입사한 사람은 첫해에 비례분만 받아요. 입사일 기준은 사람마다 연차가 생기는 날짜가 달라요. 최초 1년 동안에는 월 단위 연차가 생기고, 1년간의 근로를 마친 다음 날에도 근로관계가 이어지면 출근율과 근속연수에 따라 연차가 추가로 생겨요.</p>
+
+  <h2 id="examples">4. 예시 세 가지로 확인해요</h2>
+  <p>아래 계산은 1일 통상임금을 원 단위에서 버린 뒤 미사용 일수를 곱한 예시예요. 실제 급여 정산에서는 회사의 임금 계산 방식과 원 단위 처리 기준을 함께 확인하세요.</p>
+
+  <div class="example">
+    <h3>예시 1 — 입사일 기준, 3년차에 6일이 남았을 때</h3>
+    <p class="given">2023년 3월 2일 입사 · 2026년 3월 2일, 3년 근속에 따른 16일 발생 · 그중 10일 사용 후 6일 남음 · 월 통상임금 320만 원(기본급 300만 원 + 매월 고정 직책수당 20만 원)</p>
+    <ul class="calc">
+      <li>1일 통상임금 (3,200,000 ÷ 209) × 8시간 = <b>122,488원</b> (통상시급으로는 15,311원)</li>
+      <li>6일 × 122,488원 = <b>734,928원</b></li>
+    </ul>
+    <p class="note">직책수당 20만 원을 빼고 기본급 300만 원으로만 계산하면 하루치가 114,832원, 6일이면 688,992원이에요. 같은 6일인데 45,936원 차이가 나요.</p>
+  </div>
+
+  <div class="example">
+    <h3>예시 2 — 회계연도 기준, 해 중간에 입사했을 때</h3>
+    <p class="given">2026년 7월 1일 입사 · 회계연도(1월 1일~12월 31일) 기준 · 그해 재직일수 184일</p>
+    <ul class="calc">
+      <li>2027년 1월 1일 부여분 15일 × (184 ÷ 365) = <b>7.56일</b></li>
+      <li>최초 1년 동안 매월 개근해 생긴 연차(6개월) <b>6일 별도 발생</b></li>
+      <li>2027년에 쓸 수 있는 연차 = <b>7.56일 + 6일</b></li>
+    </ul>
+    <p class="note">계산 결과가 7.56일처럼 소수점으로 나오면 회사의 연차 부여 기준과 시간 단위 처리 방식을 확인해요. 소수점을 일괄로 버려 법정 기준보다 적게 주면 문제가 될 수 있어요. 월 단위로 생긴 6일은 최초 1년의 근로가 끝나는 2027년 6월 30일까지 쓸 수 있어서, 회계연도 기준으로 부여된 연차와 사용기간이 달라요.</p>
+  </div>
+
+  <div class="example">
+    <h3>예시 3 — 퇴사 정산에서 두 기준이 어긋났을 때</h3>
+    <p class="given">2026년 12월 31일 퇴사 · 회사가 안내한 회계연도 기준 미사용 연차 13일 · 같은 사용 이력을 입사일 기준으로 다시 계산한 미사용 연차 14.5일 · 월 통상임금 300만 원<br><span style="font-size:12.5px">※ 두 기준이 어긋난 경우를 비교하려고 잔여 일수만 가정한 예시예요. 실제 일수는 입사일·근속기간·출근율·사용 이력에 따라 달라져요.</span></p>
+    <ul class="calc">
+      <li>1일 통상임금 (3,000,000 ÷ 209) × 8시간 = <b>114,832원</b> (통상시급으로는 14,354원)</li>
+      <li>회계연도 기준 13일 × 114,832원 = <b>1,492,816원</b></li>
+      <li>입사일 기준 14.5일 × 114,832원 = <b>1,665,064원</b></li>
+      <li>차액 1.5일 = <b>172,248원</b></li>
+    </ul>
+    <p class="note">1.5일은 작아 보여도 실제 정산 금액에 영향을 줘요. 회사가 어느 기준으로 세었는지에 따라 오가는 돈이 달라지니, 안내받은 잔여 연차와 내 계산이 다르면 금액을 따지기 전에 기준부터 물어보세요.</p>
+  </div>
+
+  <h2 id="promotion">5. 수당을 못 받는 경우 — 사용촉진</h2>
+  <p>연차는 원칙적으로 발생일부터 1년 안에 쓰지 않으면 사라져요. 1년 미만 근로자의 월 단위 연차는 최초 1년의 근로가 끝날 때까지 쓰면 되고, 회사의 귀책사유로 못 쓴 경우에는 사라지지 않아요(제60조 제7항). 회사가 수당을 주지 않아도 되는 경우는 따로 있어요. 근로기준법 제61조의 사용촉진 절차를 실제로 밟았을 때예요.</p>
+  <ul>
+    <li><b>1년 이상 근로자:</b> 사용기간이 끝나기 6개월 전을 기준으로 10일 안에, 남은 연차 일수를 알려 주고 사용 시기를 정해 통보하라고 <b>서면으로</b> 촉구해야 해요. 근로자가 10일 안에 답하지 않으면 사용기간이 끝나기 2개월 전까지 회사가 사용 시기를 정해 서면으로 통보해요.</li>
+    <li><b>1년 미만 근로자:</b> 최초 1년의 근로기간이 끝나기 3개월 전을 기준으로 10일 안에 남은 연차 일수를 알리고 사용 시기를 통보하도록 서면 촉구해요. 답이 없으면 1개월 전까지 회사가 사용 시기를 정해 서면으로 통보하고, 그 촉구 뒤에 새로 생긴 연차는 사용기간이 끝나기 1개월 전을 기준으로 5일 안에 따로 촉구해야 해요.</li>
+  </ul>
+  <p>두 단계가 모두 서면으로, 정해진 시점에 이뤄져야 해요. 촉구만 하고 사용 시기를 통보하지 않았거나, 시기가 지나서 보냈다면 절차를 지킨 것으로 보기 어려워요. 사용촉진을 진행했더라도 퇴직 시점과 연차의 발생·소멸 시점에 따라 수당 지급 여부가 달라질 수 있으니, 회사가 정해진 기한에 두 단계를 모두 이행했는지 확인해 보세요.</p>
+
+  <h2 id="faq">6. 자주 묻는 질문</h2>
+  <details class="acc">
+    <summary>딱 1년만 근무하고 퇴사하면 연차수당은 며칠분인가요?</summary>
+    <div class="acc-body"><p>최초 1년 동안 매달 개근했다면 최대 11일분이에요. 15일은 최초 1년간의 근로를 마친 다음 날 발생하는데, 그날 근로관계가 이미 끝났다면 발생하지 않아요. 1년을 넘겨 근무하면 그때부터 출근율과 근속연수에 따라 15일이 발생할 수 있어요.</p></div>
+  </details>
+
+  <details class="acc">
+    <summary>회계연도 기준으로 연차를 받았는데 퇴사하면 수당은 어떻게 정산되나요?</summary>
+    <div class="acc-body"><p>회계연도 기준으로 부여한 연차와 입사일 기준으로 발생한 법정 연차를 비교해요. 회계연도 기준이 더 적으면 부족한 일수를 보충해 정산하고, 더 많으면 그 일수를 인정하는 것이 원칙이에요. 취업규칙에 퇴직 시 입사일 기준으로 재산정한다는 규정이 있는지는 따로 확인해야 해요.</p></div>
+  </details>
+
+  <details class="acc">
+    <summary>연차수당은 언제 지급되나요?</summary>
+    <div class="acc-body"><p>연차휴가 청구권이 소멸한 다음 날에 미사용수당이 발생하고, 보통 그달 임금 지급일에 함께 지급돼요. 퇴직으로 발생한 수당은 임금 등과 함께 원칙적으로 퇴직일로부터 14일 이내에 지급하고, 특별한 사정이 있으면 당사자 간 합의로 지급기일을 늘릴 수 있어요. 받지 못한 연차수당은 임금채권이라 3년 동안 청구할 수 있어요.</p></div>
+  </details>
+
+  <details class="acc">
+    <summary>5인 미만 사업장에서도 연차수당을 받을 수 있나요?</summary>
+    <div class="acc-body"><p>연차휴가 규정은 원칙적으로 상시 근로자 5명 이상 사업장에 적용돼요(제11조). 5인 미만이면 법정 연차가 적용되지 않아 근로기준법상 연차수당을 청구하기 어렵고, 근로계약서나 취업규칙에 정한 휴가 규정을 따르게 돼요. 4주 평균 1주 소정근로시간이 15시간 미만인 근로자도 제18조 제3항에 따라 연차휴가 규정이 적용되지 않아요.</p></div>
+  </details>
+
+  <details class="acc">
+    <summary>알바나 단시간 근로자도 계산식이 같나요?</summary>
+    <div class="acc-body"><p>계산식은 같고 기준 시간이 줄어들어요. 주 40시간·1일 8시간 대신 실제 소정근로시간에 비례해 연차를 시간 단위로 부여하고, 1일 통상임금 대신 시간급 통상임금에 남은 휴가 시간을 곱해 계산해요. 주 20시간 근무자라면 같은 출근율 요건을 채웠을 때 15일에 해당하는 시간이 통상근로자의 절반이 돼요.</p></div>
+  </details>
+
+  <h2 id="checklist">7. 회사에 물어보기 전에 챙길 세 가지</h2>
+  <p>금액이 맞지 않는다고 느껴질 때는 아래 세 가지를 먼저 챙기면 대화가 짧아져요.</p>
+  <ul>
+    <li><b>취업규칙의 연차 조항.</b> 입사일 기준인지 회계연도 기준인지, 퇴직할 때 입사일 기준으로 다시 계산한다는 문장이 있는지 확인해요. 취업규칙은 근로자가 볼 수 있는 곳에 두게 되어 있어요.</li>
+    <li><b>급여명세서의 고정 수당.</b> 통상임금에 들어가는 항목이 무엇인지 명세서로 확인해요. 항목별 지급 조건이 적힌 자료를 요청하면 계산 근거를 맞춰 볼 수 있어요.</li>
+    <li><b>회사가 통보한 잔여 연차 일수.</b> 언제 발생한 연차가 몇 일 남았는지, 사용촉진 서면을 받은 적이 있는지와 받은 날짜까지 함께 확인해요.</li>
+  </ul>
+  <p>이 세 가지를 계산기로 낸 숫자와 비교하면 어느 항목에서 차이가 생겼는지 확인할 수 있어요. 회사 답변과 계산이 계속 어긋나면 관할 고용노동청에 상담하거나 진정을 넣는 방법도 있어요.</p>
+  <p class="cta-line">내 숫자가 확실하지 않다면 <a href="../../leave-calculator/">연차 정산 계산기</a>에 입사일과 통상임금을 넣어 법정 발생 일수·남은 일수·미사용 수당을 확인해 보세요.</p>
+
+  <div class="card">
+    <p class="note" style="border:0;padding:0;margin:0">이 글은 근로기준법 제60조·제61조, 대법원 판례와 고용노동부 행정해석을 기준으로 정리한 참고 자료예요. 사업장의 취업규칙이나 단체협약에 따라 결과가 달라질 수 있고, 법률 자문을 대신하지 않아요. 기준일 2026년 12월 10일(근로기준법 시행 2026. 12. 10., 법률 제21784호). 제60조는 2027년 6월 10일 시행 개정으로 항 번호가 한 칸씩 밀리니, 그 뒤에 조문 번호를 확인할 때는 개정된 번호를 보세요.</p>
+  </div>
+
+  <footer class="foot">
+    <div class="foot-links">
+      <a href="../../">도구 모음</a>
+      <a href="../../leave-calculator/">연차 계산기</a>
+      <a href="../../about.html">운영자 안내</a>
+      <a href="../../privacy.html">개인정보처리방침</a>
+      <a href="https://github.com/soosoosupernova" rel="noopener">GitHub</a>
+    </div>
+    <p>© 2026 수수수 웹툴</p>
+  </footer>
+  <a class="to-top" href="#top" id="toTop" hidden>맨 위로 ↑</a>
+  <script>
+  (function(){var b=document.getElementById('toTop');if(!b)return;var on=false;
+  function u(){var y=window.scrollY||document.documentElement.scrollTop,d=y>600;if(d!==on){on=d;b.hidden=!d}}
+  window.addEventListener('scroll',u,{passive:true});u()})();
+  </script>
+</main>
+</body>
+</html>
