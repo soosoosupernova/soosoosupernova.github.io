@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>퇴직금 계산법 — 364일 vs 365일, 평균임금과 지급 조건</title>
+<meta name="description" content="퇴직금은 1일 평균임금 × 30일 × (재직일수 ÷ 365)로 계산합니다. 1년 이상·주 15시간 이상 요건, 364일과 365일 차이, 평균임금이 통상임금보다 적을 때 처리, 퇴직소득세·IRP까지 정리했어요.">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="https://soosoosupernova.github.io/guides/severance-pay/">
+<meta name="theme-color" content="#f7f7fb">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="수수수 웹툴">
+<meta property="og:title" content="퇴직금 계산법 — 364일 vs 365일, 평균임금과 지급 조건">
+<meta property="og:description" content="퇴직금 계산식과 364일·365일 차이, 평균임금과 통상임금 중 큰 쪽을 쓰는 기준, 퇴직소득세와 IRP 수령까지 정리했어요.">
+<meta property="og:url" content="https://soosoosupernova.github.io/guides/severance-pay/">
+<meta property="og:image" content="https://soosoosupernova.github.io/og-image.png">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+:root{--bg:#f7f7fb;--ink:#242338;--soft:#625f76;--mute:#726E85;--line:#e8e6f0;--purple-text:#6A47E0;
+  --font:'Pretendard Variable',Pretendard,-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo',sans-serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.78 var(--font);letter-spacing:-.01em;word-break:keep-all;overflow-wrap:break-word}
+a{color:var(--purple-text)}
+:focus-visible{outline:3px solid #6040d0;outline-offset:3px;border-radius:8px}
+.shell{max-width:720px;margin:0 auto;padding:0 22px 80px}
+.top{display:flex;justify-content:space-between;align-items:center;padding:22px 0 16px;border-bottom:1px solid var(--line);font-size:13px;gap:12px}
+.brand{font-weight:750;font-size:15px;text-decoration:none}
+.top nav{display:flex;gap:16px}
+.top nav a{color:var(--mute);text-decoration:none}
+.crumb{font-size:12.5px;color:var(--mute);margin:22px 0 0}
+.crumb a{color:var(--mute);text-decoration:none}
+h1{font-size:clamp(26px,4.4vw,34px);line-height:1.34;letter-spacing:-.035em;margin:12px 0 8px}
+.meta{font-size:13px;color:var(--mute);margin:0 0 18px}
+h2{font-size:19px;letter-spacing:-.025em;margin:38px 0 10px;scroll-margin-top:16px}
+h3{font-size:16px;letter-spacing:-.02em;margin:22px 0 6px}
+p,li{font-size:15px;color:var(--soft)}
+ul,ol{padding-left:20px}
+li{margin-bottom:7px}
+.lead{font-size:16px;color:var(--soft)}
+.card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px 20px;margin:16px 0}
+.card p:last-child{margin-bottom:0}
+.formula{background:#f3f0ff;border:1px solid #ded5ff;border-radius:16px;padding:18px 20px;margin:20px 0}
+.formula p{margin:0 0 6px;color:#40366a;font-size:15px}
+.formula b{display:block;font-size:16px;color:#2f2555}
+.formula small{display:block;margin-top:8px;font-size:12.5px;color:#625f76}
+.table-wrap{overflow-x:auto;margin:18px 0;border:1px solid var(--line);border-radius:14px;background:#fff}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{padding:11px 14px;text-align:left;border-bottom:1px solid var(--line)}
+th{background:#faf9ff;font-weight:700;font-size:13px;color:var(--ink)}
+tr:last-child td{border-bottom:0}
+.cap{font-size:12.5px;color:var(--mute);margin:-8px 0 18px}
+.note{font-size:13.5px;color:var(--mute);border-left:3px solid var(--line);padding:2px 0 2px 12px;margin:16px 0}
+.example{background:#fff;border:1px solid var(--line);border-radius:16px;padding:20px 22px;margin:18px 0}
+.example h3{margin-top:0}
+.example .given{font-size:13.5px;color:var(--mute);margin:0 0 12px}
+.calc{list-style:none;padding:0;margin:0}
+.calc li{font-size:14.5px;padding:8px 0;border-bottom:1px dashed var(--line);margin:0}
+.calc li:last-child{border-bottom:0;font-weight:700;color:var(--ink)}
+.cta{display:inline-flex;align-items:center;gap:8px;padding:13px 18px;border-radius:13px;background:#6A47E0;color:#fff;font-weight:700;text-decoration:none;margin:6px 0 0}
+.toc{background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px 18px 12px;margin:18px 0 4px}
+.toc>b{display:block;font-size:12.5px;color:var(--mute);letter-spacing:.02em;margin-bottom:4px}
+.toc ol{list-style:none;margin:0;padding:0;counter-reset:toc}
+.toc li{margin:0;padding:0;font-size:14.5px;line-height:1.95}
+.toc li a{color:var(--ink);text-decoration:none;display:block}
+.toc li a::before{counter-increment:toc;content:counter(toc) ". ";color:var(--mute)}
+.toc li a:hover{color:var(--purple-text)}
+.acc{border:1px solid var(--line);border-radius:12px;background:#fff;margin:10px 0}
+.acc>summary{list-style:none;cursor:pointer;padding:14px 16px;min-height:44px;display:flex;align-items:center;justify-content:space-between;gap:10px;font:700 15px/1.5 var(--font);letter-spacing:-.02em;color:var(--ink)}
+.acc>summary::-webkit-details-marker{display:none}
+.acc>summary::after{content:"▾";color:var(--mute);font-size:12px;flex:none;transition:transform .15s ease}
+.acc[open]>summary::after{transform:rotate(180deg)}
+.acc-body{padding:2px 16px 14px}
+.acc-body p{font-size:14.5px;line-height:1.85;margin:0}
+.acc-body p+p{margin-top:8px}
+.cta-line{margin:22px 0 0;padding:14px 18px;background:#f3f0ff;border:1px solid #ded5ff;border-radius:14px;font-size:14.5px;color:#40366a}
+.cta-line a{font-weight:700}
+.to-top{position:fixed;right:12px;bottom:12px;z-index:20;display:inline-flex;align-items:center;gap:4px;padding:8px 12px;min-height:44px;border-radius:999px;background:rgba(255,255,255,.94);backdrop-filter:blur(4px);border:1px solid var(--line);box-shadow:0 4px 14px rgba(45,35,90,.08);font-size:12.5px;color:var(--mute);text-decoration:none}
+@media print{.to-top{display:none}}
+.foot{border-top:1px solid var(--line);margin-top:46px;padding-top:22px;font-size:12px;color:var(--mute)}
+.foot-links{display:flex;flex-wrap:wrap;gap:6px 16px;margin-bottom:10px}
+.foot a{text-decoration:none;color:var(--purple-text)}
+.src{margin:0;padding-left:18px}
+.src li{font-size:13.5px;line-height:1.7;margin-bottom:5px;color:var(--soft)}
+</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": "퇴직금 계산법 — 364일 vs 365일, 평균임금과 지급 조건",
+      "url": "https://soosoosupernova.github.io/guides/severance-pay/",
+      "inLanguage": "ko",
+      "datePublished": "2026-12-17",
+      "dateModified": "2026-12-17",
+      "description": "근로자퇴직급여 보장법 제4조·제8조·제9조의 퇴직금 지급 요건과 계산식, 364일과 365일의 차이, 평균임금과 통상임금, 퇴직소득세·IRP를 숫자 예시로 정리했습니다.",
+      "author": { "@id": "https://soosoosupernova.github.io/#org" },
+      "publisher": { "@id": "https://soosoosupernova.github.io/#org" },
+      "mainEntityOfPage": { "@type": "WebPage", "@id": "https://soosoosupernova.github.io/guides/severance-pay/" }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "1년 미만으로 근무하고 퇴사하면 퇴직금을 못 받나요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "네. 근로자퇴직급여 보장법 제4조 제1항 단서에 따라 계속근로기간이 1년 미만인 근로자에게는 법정 퇴직금이 없어요. 364일도 1년 미만이에요. 회사가 1년 미만 근로자에게 퇴직금 상당액을 따로 주기로 약정했다면 그 약정에 따라 받을 수 있어요." }
+        },
+        {
+          "@type": "Question",
+          "name": "364일이면 계산식으로 금액이 나오는데요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "계산식은 1년 이상 계속근로한 근로자에게 퇴직금을 구하는 식이에요. 364일 근무자는 1년 요건을 채우지 못해 법정 퇴직금 대상이 아니므로 금액도 0원이에요." }
+        },
+        {
+          "@type": "Question",
+          "name": "5인 미만 사업장도 퇴직금을 받나요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "네. 근로자퇴직급여 보장법은 동거하는 친족만 사용하는 사업과 가구 내 고용활동을 뺀 모든 사업장에 적용돼요(제3조). 상시 5인 미만 사업장도 2013년 1월 1일 이후의 근로기간에 대해서는 법정 퇴직금 100%를 받아요." }
+        },
+        {
+          "@type": "Question",
+          "name": "주 15시간 미만으로 일한 기간이 섞여 있으면요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "4주간 평균해 1주 소정근로시간이 15시간 미만인 기간은 계속근로기간에서 빼고 세요. 15시간 이상인 기간을 합쳐 1년이 넘으면 그 기간에 대해 퇴직금을 받아요(고용노동부 행정해석)." }
+        },
+        {
+          "@type": "Question",
+          "name": "퇴직금을 중간에 받을 수 있나요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "주택구입 등 대통령령으로 정한 사유로 근로자가 요구하면 퇴직 전에 미리 정산해 받을 수 있어요(제8조 제2항). 중간정산을 받으면 그 시점부터 계속근로기간을 새로 계산해요." }
+        },
+        {
+          "@type": "Question",
+          "name": "퇴직금을 통장으로 받을 수 없나요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "퇴직금은 원칙적으로 개인형퇴직연금(IRP) 계정으로 이전하는 방법으로 지급해요(제9조 제2항). 55세 이후 퇴직, 퇴직급여 300만 원 이하, 사망, 국외 출국 등 예외 사유에 해당하면 IRP를 거치지 않아도 돼요(시행령 제3조의2)." }
+        },
+        {
+          "@type": "Question",
+          "name": "퇴직금은 언제까지 받나요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "퇴직일부터 14일 이내에 받아요. 특별한 사정이 있으면 당사자 합의로 기한을 늘릴 수 있어요(제9조 제1항). 받을 권리는 3년간 행사하지 않으면 시효로 소멸해요(제10조)." }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "수수수 웹툴", "item": "https://soosoosupernova.github.io/" },
+        { "@type": "ListItem", "position": 2, "name": "퇴직금 계산법", "item": "https://soosoosupernova.github.io/guides/severance-pay/" }
+      ]
+    }
+  ]
+}
+</script>
+<script src="../../assets/analytics.js?v=20261205b" defer></script>
+</head>
+<body>
+<main class="shell" id="top">
+  <div class="top">
+    <a class="brand" href="../../">수수수 웹툴</a>
+    <nav><a href="../../">도구 모음</a><a href="../../about.html">소개</a><a href="../../privacy.html">개인정보</a></nav>
+  </div>
+
+  <p class="crumb"><a href="../../">도구 모음</a> &rsaquo; 퇴직금 계산법</p>
+  <h1>퇴직금 계산법 — 364일과 365일 차이, 평균임금·통상임금까지</h1>
+  <p class="meta">수수수 웹툴 편집팀 · 2026년 12월 17일 정리 · 근로자퇴직급여 보장법 제4조·제8조·제9조, 근로기준법 제2조, 민법 제160조 기준</p>
+
+  <p class="lead">퇴직금은 <b>1일 평균임금 × 30일 × (계속근로일수 ÷ 365)</b>로 계산해요. 계속근로기간이 <b>1년 이상</b>이고 4주간 평균해 1주 소정근로시간이 <b>15시간 이상</b>이어야 해요. 364일은 1년에 하루 모자라서 법정 퇴직금이 생기지 않아요. 1일 평균임금이 1일 통상임금보다 적으면 통상임금을 기준으로 계산해요.</p>
+
+  <div class="card">
+    <p>입사일과 퇴사 예정일을 넣으면 <b>재직일수와 법정 연차·미사용 수당</b>을 확인할 수 있어요. 퇴직금 계산에 쓰는 계속근로일수도 입사일부터 마지막 근무일까지 세니, 연차 계산기로 날짜 감각을 먼저 맞춰 보세요.</p>
+    <a class="cta" href="../../leave-calculator/">연차 계산기 열기</a>
+  </div>
+
+  <nav class="toc" aria-labelledby="tocTitle">
+    <b id="tocTitle">이 글에서 확인할 것</b>
+    <ol>
+      <li><a href="#eligible">받을 수 있는지 먼저 확인해요</a></li>
+      <li><a href="#formula">계산식 세 줄</a></li>
+      <li><a href="#wage">평균임금과 통상임금 중 큰 쪽</a></li>
+      <li><a href="#days">364일 vs 365일</a></li>
+      <li><a href="#examples">예시 세 가지</a></li>
+      <li><a href="#tax">퇴직소득세와 수령 전 확인사항</a></li>
+      <li><a href="#faq">자주 묻는 질문</a></li>
+      <li><a href="#sources">참고한 자료</a></li>
+    </ol>
+  </nav>
+
+  <h2 id="eligible">1. 받을 수 있는지 먼저 확인해요</h2>
+  <p>퇴직금은 사용자가 퇴직급여제도를 설정하고, 그중 퇴직금제도를 설정했을 때 계속근로기간 1년에 대하여 30일분 이상의 평균임금을 지급하는 제도예요(근로자퇴직급여 보장법 제4조, 제8조 제1항). 대상은 아래 두 요건을 모두 채운 근로자예요.</p>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>요건</th><th>기준</th></tr></thead>
+      <tbody>
+        <tr><td>계속근로기간</td><td>1년 이상 (제4조 제1항 단서)</td></tr>
+        <tr><td>소정근로시간</td><td>4주간을 평균해 1주간의 소정근로시간이 15시간 이상</td></tr>
+        <tr><td>사업장</td><td>동거하는 친족만 사용하는 사업, 가구 내 고용활동을 뺀 모든 사업장(5인 미만 포함, 제3조)</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="cap">근거: 근로자퇴직급여 보장법 제3조, 제4조 제1항, 제8조 제1항.</p>
+  <p>두 요건 중 하나라도 못 채우면 법정 퇴직금은 생기지 않아요. 회사가 퇴직연금제도를 설정했다면 퇴직금 대신 퇴직연금으로 받을 수 있고, 어느 쪽이든 계속근로기간 1년에 대하여 30일분의 평균임금에 해당하는 금액이 기준이에요. 4주간 평균해 1주 소정근로시간이 15시간 미만인 기간은 계속근로기간에서 빼고 세요(고용노동부 행정해석). 실제 일한 시간이 아니라 근로계약에서 정한 소정근로시간으로 따져요.</p>
+
+  <h2 id="formula">2. 계산식 세 줄</h2>
+  <div class="formula">
+    <b>퇴직금 = 1일 평균임금 × 30일 × (계속근로일수 ÷ 365)</b>
+    <b style="margin-top:14px">1일 평균임금 = 퇴직일 이전 3개월 동안 지급된 임금 총액 ÷ 그 기간의 총일수</b>
+    <b style="margin-top:14px">1일 통상임금 = 월 통상임금 ÷ 209 × 8시간</b>
+    <small>1일 평균임금이 1일 통상임금보다 적으면 1일 통상임금을 평균임금으로 봐요(근로기준법 제2조 제2항). 209시간은 주 40시간 근로에 주휴 8시간을 더해 월 단위로 환산한 값이에요.</small>
+  </div>
+  <ul>
+    <li><b>계속근로일수는 입사일부터 마지막으로 근무한 날까지 세요.</b> 퇴직일은 마지막 근무일의 다음 날이고, 계속근로일수에는 넣지 않아요(고용노동부 행정해석). 고용노동부 퇴직금 계산기에도 "퇴직일자는 마지막으로 근무한 날의 1일 후 날짜"를 넣도록 안내해요.</li>
+    <li><b>임금 총액은 세전 금액이에요.</b> 퇴직일 이전 3개월 동안 지급된 임금 총액을 그 기간의 총일수로 나눠요. 3개월의 총일수는 달력에 따라 89~92일이에요.</li>
+    <li><b>상여금과 연차수당은 3개월 몫을 넣어요.</b> 고용노동부 퇴직금 계산 예제는 연간 상여금 총액과 연차수당에 3/12를 곱해 3개월분만 반영해요. 회사의 정산 방식이 다르면 급여 담당자에게 기준을 확인해요.</li>
+    <li><b>평균임금 산정기간에서 빼는 기간이 있어요.</b> 수습을 시작한 날부터 3개월 이내의 기간, 사용자 귀책사유로 인한 휴업기간, 출산전후휴가기간, 업무상 부상·질병으로 인한 휴업기간, 육아휴직기간, 쟁의행위기간, 병역·예비군·민방위 의무 이행기간, 사용자 승인을 받은 업무 외 부상·질병 휴업기간, 육아기 근로시간 단축기간 등이 해당 기간에 지급된 임금과 함께 빠져요(근로기준법 시행령 제2조 제1항).</li>
+    <li><b>중간정산을 받았다면 기간을 새로 세요.</b> 중간정산한 시점부터 계속근로기간을 다시 계산해요(제8조 제2항).</li>
+  </ul>
+
+  <h2 id="wage">3. 평균임금과 통상임금 중 큰 쪽</h2>
+  <p>평균임금은 퇴직 직전 3개월에 실제로 받은 임금을 그 기간의 총일수로 나눈 금액이에요. 상여금이나 연장근로수당이 많았던 달이 있으면 평균임금이 커지지만, 고정급만 받는 달이 이어지면 3개월 임금을 30일 남짓으로 나눈 값이 1일 통상임금보다 작아지는 경우가 흔해요. 이때는 1일 통상임금을 평균임금으로 봐요(근로기준법 제2조 제2항).</p>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>구분</th><th>금액</th></tr></thead>
+      <tbody>
+        <tr><td>월 통상임금</td><td>3,000,000원</td></tr>
+        <tr><td>1일 통상임금 (3,000,000 ÷ 209 × 8)</td><td>114,832원</td></tr>
+        <tr><td>퇴직 전 3개월 임금총액 9,000,000원 ÷ 92일</td><td>97,826원</td></tr>
+        <tr><td>적용하는 1일 평균임금</td><td><b>114,832원</b> (통상임금)</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="cap">원 단위 버림. 1일 평균임금이 1일 통상임금보다 적으면 통상임금을 평균임금으로 해요(근로기준법 제2조 제2항). 통상임금은 퇴직 당시를 기준으로 계산해요(고용노동부).</p>
+  <p>통상임금에 어떤 항목이 들어가는지는 <a href="../leave-allowance/">연차수당 계산법</a>의 통상임금 표에 정리해 두었어요. 기본급과 매월 정기적으로 지급되는 고정 수당을 합쳐 월 통상임금을 구하고, 209시간으로 나눠 통상시급을 구해요.</p>
+
+  <h2 id="days">4. 364일 vs 365일</h2>
+  <p>퇴직금은 계속근로기간이 1년 이상이어야 생겨요(제4조 제1항 단서). 1년 기간은 민법의 기간 계산(역에 의한 계산)에 따라 세요(민법 제160조). 고용노동부는 "통상 1년은 1.1.부터 12.31.까지, 전년도 4.5.부터 당해연도 4.4.까지"라고 안내해요. 마지막 근무일이 하루 모자라 364일이면 법정 퇴직금은 0원이에요.</p>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>입사일</th><th>마지막 근무일</th><th>퇴직일</th><th>계속근로일수</th><th>법정 퇴직금</th></tr></thead>
+      <tbody>
+        <tr><td>2025-10-01</td><td>2026-09-30</td><td>2026-10-01</td><td>365일</td><td>발생</td></tr>
+        <tr><td>2025-10-01</td><td>2026-09-29</td><td>2026-09-30</td><td>364일</td><td>0원(1년 미만)</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="cap">근거: 근로자퇴직급여 보장법 제4조 제1항 단서, 민법 제160조, 고용노동부 1350 상담 답변.</p>
+  <ul>
+    <li><b>퇴직일은 마지막으로 근무한 날의 다음 날이에요.</b> 2025년 10월 1일 입사해 2026년 9월 30일까지 일했다면 퇴직일은 2026년 10월 1일이고, 입사일부터 9월 30일까지 365일을 채워 퇴직금 대상이 돼요.</li>
+    <li><b>같은 입사일에 마지막 근무일이 9월 29일이면 364일이에요.</b> 1년에 하루 모자라서 법정 퇴직금이 생기지 않아요. 하루 차이로 갈리니 퇴사일을 정할 때 꼭 확인해 보세요.</li>
+    <li><b>윤년이 끼면 날짜를 한 번 더 확인해요.</b> 1년 계산은 달력 기준이라 2월 29일이 들어가면 재직일수가 366일로 잡히기도 해요. 경계에 걸린 날짜는 고용노동부 퇴직금 계산기로 확인하는 편이 안전해요.</li>
+    <li><b>회사가 따로 약정했다면 그 약정을 따로 봐요.</b> 1년 미만 근로자에게 퇴직금 상당액을 주기로 약정한 경우에는 그 약정에 따라 청구할 수 있어요. 다만 이 글에서 말하는 법정 퇴직금과는 별개예요.</li>
+  </ul>
+
+  <h2 id="examples">5. 예시 세 가지로 확인해요</h2>
+  <p>아래 계산은 원 단위에서 버린 예시예요. 실제 지급액은 회사의 임금 계산 방식과 원 단위 처리 기준에 따라 조금 달라질 수 있어요.</p>
+
+  <div class="example">
+    <h3>예시 1 — 3년(1,095일) 근무, 평균임금이 통상임금보다 클 때</h3>
+    <p class="given">입사 2023년 1월 2일 · 마지막 근무일 2025년 12월 31일(퇴직일 2026년 1월 1일) · 계속근로일수 1,095일 · 퇴직일 이전 3개월(2025년 10월 1일~12월 31일, 92일) 임금총액 12,000,000원 · 월 통상임금 3,000,000원</p>
+    <ul class="calc">
+      <li>1일 평균임금 = 12,000,000 ÷ 92 = <b>130,434원</b></li>
+      <li>1일 통상임금 = 3,000,000 ÷ 209 × 8 = 114,832원 → 평균임금이 더 크므로 평균임금 사용</li>
+      <li>퇴직금 = 130,434 × 30 × (1,095 ÷ 365) = 130,434 × 90 = <b>11,739,060원</b></li>
+    </ul>
+    <p class="note">1,095일은 365일 × 3이에요. 재직일수를 365로 나눈 만큼 30일분 평균임금이 붙는 구조예요. 통상임금 114,832원으로 계산하면 10,334,880원이라 평균임금으로 계산하는 편이 1,404,180원 많아요.</p>
+  </div>
+
+  <div class="example">
+    <h3>예시 2 — 364일과 365일, 하루 차이</h3>
+    <p class="given">입사 2025년 10월 1일 · 1일 평균임금 130,434원(1일 통상임금보다 크다고 가정)</p>
+    <ul class="calc">
+      <li>2026년 9월 30일까지 근무(퇴직일 10월 1일) → 365일 = 130,434 × 30 × (365 ÷ 365) = <b>3,913,020원</b></li>
+      <li>2026년 9월 29일까지 근무(퇴직일 9월 30일) → 364일 = 1년 미만으로 법정 퇴직금 <b>0원</b></li>
+    </ul>
+    <p class="note">계산식에 364일을 넣으면 130,434 × 30 × 364 ÷ 365 = 3,902,299원이 나오지만, 1년 이상 요건을 채우지 못해 이 금액을 법정 퇴직금으로 청구할 수 없어요.</p>
+  </div>
+
+  <div class="example">
+    <h3>예시 3 — 평균임금이 통상임금보다 작을 때</h3>
+    <p class="given">계속근로일수 730일 · 1일 평균임금 110,000원 · 월 통상임금 3,000,000원(1일 통상임금 114,832원)</p>
+    <ul class="calc">
+      <li>1일 평균임금 110,000원 &lt; 1일 통상임금 114,832원 → <b>114,832원을 평균임금으로 봄</b></li>
+      <li>퇴직금 = 114,832 × 30 × (730 ÷ 365) = 114,832 × 60 = <b>6,889,920원</b></li>
+      <li>평균임금으로만 계산하면 110,000 × 60 = 6,600,000원 → 차이 289,920원</li>
+    </ul>
+    <p class="note">평균임금이 통상임금보다 적으면 통상임금을 평균임금으로 해요(근로기준법 제2조 제2항). 고용노동부 퇴직금 계산기도 1일 통상임금이 1일 평균임금보다 클 경우 통상임금을 기준으로 계산해요.</p>
+  </div>
+
+  <h2 id="tax">6. 퇴직소득세와 수령 전 확인사항</h2>
+  <p>퇴직금은 근로소득이 아니라 퇴직소득으로 과세돼요. 회사는 퇴직금을 지급할 때 퇴직소득세를 원천징수하고, 퇴직급여액에서 근속연수 공제와 환산급여 공제를 빼 과세표준을 구해 세액을 계산해요(소득세법, 국세청). 계산 단계가 많아서 국세청 홈택스의 퇴직소득세 모의계산으로 미리 확인해 볼 수 있어요.</p>
+  <ul>
+    <li><b>IRP 계좌로 받으면 세금을 바로 떼지 않아요.</b> 퇴직금을 원칙적으로 근로자가 지정한 개인형퇴직연금(IRP) 계정으로 이전하는 방법으로 지급해야 하고(제9조 제2항), IRP로 이전하면 퇴직소득세를 연금으로 받을 때까지 미뤄요(과세이연, 소득세법 제146조 제2항).</li>
+    <li><b>IRP를 거치지 않는 예외가 있어요.</b> 55세 이후 퇴직, 퇴직급여 300만 원 이하, 사망, 국외 출국, 다른 법령에서 급여의 전부나 일부를 공제하도록 한 경우 등이에요(시행령 제3조의2). 퇴직금이 300만 원을 넘는다면 IRP 계좌를 미리 만들어 두는 게 좋아요.</li>
+    <li><b>연금으로 받으면 세금이 줄어요.</b> IRP에 넣은 퇴직금을 연금으로 받으면 퇴직소득세의 70%만 과세돼요. 연금을 받은 기간이 10년을 넘으면 60%, 20년을 넘으면 50%로 줄어요(2026년 1월 1일 이후 연금수령분부터, 국세청). 일시금으로 찾으면 이연했던 퇴직소득세를 그대로 내요.</li>
+    <li><b>지급 기한은 퇴직일부터 14일이에요.</b> 특별한 사정이 있으면 당사자 간 합의로 기한을 늘릴 수 있어요(제9조 제1항). 퇴직금을 받을 권리는 3년간 행사하지 않으면 시효로 소멸해요(제10조).</li>
+  </ul>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>수령 전 확인할 것</th><th>왜 중요한가요</th></tr></thead>
+      <tbody>
+        <tr><td>입사일과 마지막 근무일</td><td>364일이면 법정 퇴직금이 0원이에요. 퇴직일은 마지막 근무일의 다음 날이에요.</td></tr>
+        <tr><td>퇴직 전 3개월 임금명세</td><td>상여금·연차수당의 3개월분과 평균임금 산정에서 빠지는 기간을 확인해요.</td></tr>
+        <tr><td>1일 통상임금</td><td>평균임금보다 크면 통상임금으로 계산해요. 월 통상임금 ÷ 209 × 8로 구해요.</td></tr>
+        <tr><td>IRP 계좌</td><td>퇴직급여가 300만 원을 넘으면 원칙적으로 IRP로 이전해요. 미리 개설해 두세요.</td></tr>
+        <tr><td>퇴직소득세·지급 기한</td><td>원천징수 금액을 확인하고, 퇴직일부터 14일 이내에 지급받아요. 시효는 3년이에요.</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2 id="faq">7. 자주 묻는 질문</h2>
+  <details class="acc">
+    <summary>1년 미만으로 근무하고 퇴사하면 퇴직금을 못 받나요?</summary>
+    <div class="acc-body"><p>네. 근로자퇴직급여 보장법 제4조 제1항 단서에 따라 계속근로기간이 1년 미만인 근로자에게는 법정 퇴직금이 없어요. 364일도 1년 미만이에요. 회사가 1년 미만 근로자에게 퇴직금 상당액을 따로 주기로 약정했다면 그 약정에 따라 받을 수 있어요.</p></div>
+  </details>
+
+  <details class="acc">
+    <summary>364일이면 계산식으로 금액이 나오는데요?</summary>
+    <div class="acc-body"><p>계산식은 1년 이상 계속근로한 근로자에게 퇴직금을 구하는 식이에요. 364일 근무자는 1년 요건을 채우지 못해 법정 퇴직금 대상이 아니므로 금액도 0원이에요.</p></div>
+  </details>
+
+  <details class="acc">
+    <summary>5인 미만 사업장도 퇴직금을 받나요?</summary>
+    <div class="acc-body"><p>네. 근로자퇴직급여 보장법은 동거하는 친족만 사용하는 사업과 가구 내 고용활동을 뺀 모든 사업장에 적용돼요(제3조). 상시 5인 미만 사업장도 2013년 1월 1일 이후의 근로기간에 대해서는 법정 퇴직금 100%를 받아요.</p></div>
+  </details>
+
+  <details class="acc">
+    <summary>주 15시간 미만으로 일한 기간이 섞여 있으면요?</summary>
+    <div class="acc-body"><p>4주간 평균해 1주 소정근로시간이 15시간 미만인 기간은 계속근로기간에서 빼고 세요. 15시간 이상인 기간을 합쳐 1년이 넘으면 그 기간에 대해 퇴직금을 받아요(고용노동부 행정해석).</p></div>
+  </details>
+
+  <details class="acc">
+    <summary>퇴직금을 중간에 받을 수 있나요?</summary>
+    <div class="acc-body"><p>주택구입 등 대통령령으로 정한 사유로 근로자가 요구하면 퇴직 전에 미리 정산해 받을 수 있어요(제8조 제2항). 중간정산을 받으면 그 시점부터 계속근로기간을 새로 계산해요.</p></div>
+  </details>
+
+  <details class="acc">
+    <summary>퇴직금을 통장으로 받을 수 없나요?</summary>
+    <div class="acc-body"><p>퇴직금은 원칙적으로 개인형퇴직연금(IRP) 계정으로 이전하는 방법으로 지급해요(제9조 제2항). 55세 이후 퇴직, 퇴직급여 300만 원 이하, 사망, 국외 출국 등 예외 사유에 해당하면 IRP를 거치지 않아도 돼요(시행령 제3조의2).</p></div>
+  </details>
+
+  <details class="acc">
+    <summary>퇴직금은 언제까지 받나요?</summary>
+    <div class="acc-body"><p>퇴직일부터 14일 이내에 받아요. 특별한 사정이 있으면 당사자 합의로 기한을 늘릴 수 있어요(제9조 제1항). 받을 권리는 3년간 행사하지 않으면 시효로 소멸해요(제10조).</p></div>
+  </details>
+
+  <p class="cta-line">연차 정산까지 함께 봐야 한다면 <a href="../../leave-calculator/">연차 계산기</a>와 <a href="../leave-allowance/">연차수당 계산법</a>을 참고하세요. 퇴사일을 넣으면 계속근로일수와 남은 연차를 확인할 수 있어요.</p>
+
+  <div class="card">
+    <p class="note" style="border:0;padding:0;margin:0">이 글은 근로자퇴직급여 보장법 제4조·제8조·제9조·제10조, 근로기준법 제2조, 민법 제160조와 고용노동부·국세청 안내 자료를 기준으로 정리한 참고 자료예요. 사업장의 취업규칙이나 단체협약에 따라 결과가 달라질 수 있고, 법률 자문을 대신하지 않아요. 기준일 2026년 12월 17일(근로자퇴직급여 보장법 시행 2026. 9. 18., 법률 제21475호 / 근로기준법 시행 2026. 12. 10., 법률 제21784호).</p>
+  </div>
+
+  <h2 id="sources">8. 참고한 자료</h2>
+  <div class="card">
+    <ul class="src">
+      <li><a href="https://www.law.go.kr/%EB%B2%95%EB%A0%B9/%ED%87%B4%EC%A7%81%EA%B8%89%EC%97%AC%EB%B2%95/%EC%A0%9C4%EC%A1%B0" rel="noopener" target="_blank">근로자퇴직급여 보장법 제4조(퇴직급여제도의 설정)</a> · <a href="https://www.law.go.kr/%EB%B2%95%EB%A0%B9/%ED%87%B4%EC%A7%81%EA%B8%89%EC%97%AC%EB%B2%95/%EC%A0%9C8%EC%A1%B0" rel="noopener" target="_blank">제8조(퇴직금제도의 설정 등)</a> · <a href="https://www.law.go.kr/%EB%B2%95%EB%A0%B9/%ED%87%B4%EC%A7%81%EA%B8%89%EC%97%AC%EB%B2%95/%EC%A0%9C9%EC%A1%B0" rel="noopener" target="_blank">제9조(퇴직금의 지급 등)</a> — 국가법령정보센터</li>
+      <li><a href="https://www.law.go.kr/%EB%B2%95%EB%A0%B9/%EA%B7%BC%EB%A1%9C%EC%9E%90%ED%87%B4%EC%A7%81%EA%B8%89%EC%97%AC%20%EB%B3%B4%EC%9E%A5%EB%B2%95%20%EC%8B%9C%ED%96%89%EB%A0%B9" rel="noopener" target="_blank">근로자퇴직급여 보장법 시행령 제3조의2(퇴직금의 IRP 계정 이전 예외)</a> — 국가법령정보센터</li>
+      <li><a href="https://www.law.go.kr/%EB%B2%95%EB%A0%B9/%EA%B7%BC%EB%A1%9C%EA%B8%B0%EC%A4%80%EB%B2%95/%EC%A0%9C2%EC%A1%B0" rel="noopener" target="_blank">근로기준법 제2조(정의 — 평균임금·통상임금)</a> · <a href="https://www.law.go.kr/%EB%B2%95%EB%A0%B9/%EA%B7%BC%EB%A1%9C%EA%B8%B0%EC%A4%80%EB%B2%95%20%EC%8B%9C%ED%96%89%EB%A0%B9" rel="noopener" target="_blank">근로기준법 시행령 제2조(평균임금 산정기간 제외)</a> — 국가법령정보센터</li>
+      <li><a href="https://www.law.go.kr/%EB%B2%95%EB%A0%B9/%EB%AF%BC%EB%B2%95/%EC%A0%9C160%EC%A1%B0" rel="noopener" target="_blank">민법 제160조(역에 의한 계산)</a> — 국가법령정보센터</li>
+      <li><a href="https://moel.go.kr/retirementpayCal.do" rel="noopener" target="_blank">고용노동부 퇴직금 계산(모의계산 안내·계산 예제)</a> · <a href="https://moel.go.kr/faq/faqView.do?seqRepeat=89" rel="noopener" target="_blank">고용노동부 FAQ — 퇴직금 및 평균임금 산정공식</a></li>
+      <li><a href="https://1350.moel.go.kr/rtmview.do?id=1000268570" rel="noopener" target="_blank">고용노동부 1350 상담 — 퇴직금 1년 기간 계산(민법 제160조)</a> · <a href="https://1350.moel.go.kr/rtmview.do?id=1000326116" rel="noopener" target="_blank">퇴직금 산정방법·평균임금</a> · <a href="https://1350.moel.go.kr/rtmview.do?id=1000319435" rel="noopener" target="_blank">퇴직금의 IRP 이전과 예외 사유</a></li>
+      <li><a href="https://nts.go.kr/nts/cm/cntnts/cntntsView.do?cntntsId=7880" rel="noopener" target="_blank">국세청 — 퇴직소득세 계산방법</a> · <a href="https://nts.go.kr/nts/cm/cntnts/cntntsView.do?cntntsId=7882" rel="noopener" target="_blank">퇴직소득세의 이연</a></li>
+    </ul>
+  </div>
+
+  <footer class="foot">
+    <div class="foot-links">
+      <a href="../../">도구 모음</a>
+      <a href="../../leave-calculator/">연차 계산기</a>
+      <a href="../leave-allowance/">연차수당 계산법</a>
+      <a href="../../about.html">운영자 안내</a>
+      <a href="../../privacy.html">개인정보처리방침</a>
+      <a href="https://github.com/soosoosupernova" rel="noopener">GitHub</a>
+    </div>
+    <p>© 2026 수수수 웹툴</p>
+  </footer>
+  <a class="to-top" href="#top" id="toTop" hidden>맨 위로 ↑</a>
+  <script>
+  (function(){var b=document.getElementById('toTop');if(!b)return;var on=false;
+  function u(){var y=window.scrollY||document.documentElement.scrollTop,d=y>600;if(d!==on){on=d;b.hidden=!d}}
+  window.addEventListener('scroll',u,{passive:true});u()})();
+  </script>
+</main>
+</body>
+</html>
