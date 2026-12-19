@@ -1,0 +1,1983 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>싱잉볼 사운드룸 — 감정 이름붙이기 &amp; 싱잉볼</title>
+<meta name="description" content="오늘 내 감정에 이름을 붙이고, 실시간 웹 오디오 싱잉볼과 빗소리·모닥불, 4-7-8 호흡으로 마음을 가라앉히는 무료 사운드룸. 감정별 처방을 1080×1350 카드로 저장할 수 있어요.">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="https://soosoosupernova.github.io/soundroom/">
+<meta name="theme-color" content="#101218">
+<meta name="google-adsense-account" content="ca-pub-1054740103416682">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="싱잉볼 사운드룸">
+<meta property="og:title" content="싱잉볼 사운드룸 — 감정 이름붙이기 &amp; 실시간 싱잉볼 처방전">
+<meta property="og:description" content="오늘 내 감정에 이름을 붙이고, 실시간 웹 오디오 싱잉볼과 4-7-8 호흡으로 마음을 가라앉히는 사운드 룸.">
+<meta property="og:image" content="https://soosoosupernova.github.io/soundroom/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="싱잉볼 사운드룸 — 감정 이름붙이기 &amp; 실시간 싱잉볼 처방전 카드">
+<meta property="og:url" content="https://soosoosupernova.github.io/soundroom/">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="싱잉볼 사운드룸 — 감정 이름붙이기 &amp; 싱잉볼">
+<meta name="twitter:description" content="오늘 내 감정에 이름을 붙이고, 실시간 웹 오디오 싱잉볼과 4-7-8 호흡으로 마음을 가라앉히는 사운드 룸.">
+<meta name="twitter:image" content="https://soosoosupernova.github.io/soundroom/og.png">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23101218'/%3E%3Ccircle cx='16' cy='16' r='11' fill='%23E6B86A'/%3E%3Ccircle cx='16' cy='16' r='7' fill='%23241709'/%3E%3Ccircle cx='16' cy='16' r='3' fill='none' stroke='%23FCE4A6' stroke-opacity='.45' stroke-width='1.2'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hahmlet:wght@400;600;700&family=JetBrains+Mono:wght@500;700&display=swap">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-CY947N5JD5"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag("js",new Date());gtag("config","G-CY947N5JD5");</script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1054740103416682" crossorigin="anonymous"></script>
+<style>
+  :root {
+    --ground: #101218;
+    --surface: #191C25;
+    --fill: #232735;
+    --text: #F3EFE8;
+    --quiet: #9DA4B5;
+    --faint: #676E80;
+    --brass: #E6B86A;
+    --brass-soft: rgba(230, 184, 106, 0.14);
+    --mint: #7FD4B6;
+    --mint-soft: rgba(127, 212, 182, 0.14);
+    --lav: #B8A9F5;
+    --radius-card: 22px;
+    --radius-sm: 14px;
+  }
+  * { box-sizing: border-box; }
+  [hidden] { display: none !important; }
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: var(--ground);
+    color: var(--text);
+    font-family: Pretendard, system-ui, -apple-system, sans-serif;
+    font-variant-numeric: tabular-nums;
+    word-break: keep-all;
+    overflow-wrap: break-word;
+    -webkit-tap-highlight-color: transparent;
+  }
+  button:focus-visible, a:focus-visible { outline: 2px solid var(--brass); outline-offset: 2px; }
+  .serif { font-family: Hahmlet, Georgia, serif; }
+  .mono { font-family: "JetBrains Mono", ui-monospace, monospace; font-variant-numeric: tabular-nums; }
+  .glyph { width: 18px; height: 18px; display: inline-block; vertical-align: middle; flex-shrink: 0; }
+
+  .app {
+    max-width: 980px;
+    margin: 0 auto;
+    padding: 12px 16px calc(92px + env(safe-area-inset-bottom));
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  body.has-playbar .app { padding-bottom: calc(140px + env(safe-area-inset-bottom)); }
+  @media (min-width: 820px) {
+    .app {
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 20px;
+      padding: 28px 28px 48px;
+      align-items: start;
+    }
+    body.has-playbar .app { padding-bottom: 120px; }
+    .col-left, .col-right {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      min-width: 0;
+    }
+  }
+  @media (max-width: 819px) {
+    .col-left, .col-right { display: contents; }
+  }
+
+  .top-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 2px;
+  }
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .brand img {
+    width: 32px;
+    height: 32px;
+    object-fit: contain;
+  }
+  .brand-name { font-size: 16px; font-weight: 700; letter-spacing: -0.02em; line-height: 1.25; }
+  .brand-sub { font-size: 12px; color: var(--quiet); line-height: 1.3; }
+
+  .pill-btn {
+    appearance: none;
+    border: 0;
+    background: var(--fill);
+    color: var(--text);
+    font: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    min-height: 44px;
+    padding: 0 12px;
+    border-radius: 999px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: transform 120ms ease-out, background 150ms ease-out, opacity 150ms ease-out;
+  }
+  .pill-btn:active { transform: scale(0.96); }
+  .pill-btn.active { background: var(--brass); color: #161410; }
+  .pill-btn.mint-active { background: var(--mint); color: #0F1A15; }
+  .pill-btn.idle { opacity: 0.55; }
+
+  .card {
+    background: var(--surface);
+    border-radius: var(--radius-card);
+    padding: 16px;
+    min-width: 0;
+  }
+  .card-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 10px;
+  }
+  .card-title { margin: 0; font-size: 15px; font-weight: 700; letter-spacing: -0.01em; }
+  .caption { font-size: 12px; color: var(--quiet); }
+
+  /* Stage */
+  .stage {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 8px 12px 10px;
+    border-radius: var(--radius-card);
+    background: radial-gradient(circle at 50% 38%, rgba(230, 184, 106, 0.11), transparent 65%), var(--surface);
+    overflow: hidden;
+  }
+  .bowl-stage {
+    position: relative;
+    width: 176px;
+    height: 176px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  canvas#rippleCanvas {
+    position: absolute;
+    inset: 0;
+    width: 176px;
+    height: 176px;
+    pointer-events: none;
+  }
+  .bowl-wrap {
+    position: relative;
+    width: 124px;
+    height: 124px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    user-select: none;
+    touch-action: none;
+    border-radius: 50%;
+  }
+  .bowl-wrap:focus-visible { outline: 2px solid var(--brass); outline-offset: 4px; }
+  .breath-ring {
+    position: absolute;
+    inset: -18px;
+    border-radius: 50%;
+    border: 1.5px solid rgba(127, 212, 182, 0.28);
+    transform: scale(0.84);
+    pointer-events: none;
+  }
+  .bowl-svg {
+    width: 116px;
+    height: 116px;
+    transition: transform 140ms cubic-bezier(.2,.8,.2,1);
+    filter: drop-shadow(0 14px 30px rgba(0, 0, 0, 0.5));
+  }
+  .bowl-wrap.struck .bowl-svg { transform: scale(0.95); }
+  .bowl-wrap.rubbing .bowl-svg { transform: scale(1.02); }
+
+  .stage-hint {
+    font-size: 12px;
+    color: var(--quiet);
+    margin-top: 2px;
+    text-align: center;
+    min-height: 18px;
+    line-height: 1.5;
+  }
+  canvas#waveCanvas {
+    width: 100%;
+    height: 30px;
+    display: block;
+    margin-top: 2px;
+    opacity: 0;
+    transition: opacity 200ms ease;
+  }
+  canvas#waveCanvas.active { opacity: 1; }
+  .stage-controls {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    align-items: center;
+    gap: 8px;
+    margin-top: 6px;
+    width: 100%;
+  }
+  .stage-controls .pill-btn {
+    width: 100%;
+    min-width: 0;
+    padding: 0 6px;
+    gap: 3px;
+    font-size: clamp(12px, 3.4vw, 13px);
+    overflow: hidden;
+  }
+  .stage-controls .pill-btn .glyph {
+    width: 15px;
+    height: 15px;
+  }
+  .stage-controls .pill-btn > span {
+    min-width: 0;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .bowl-sizes {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .size-chip {
+    appearance: none;
+    border: 0;
+    background: var(--fill);
+    color: var(--quiet);
+    font: inherit;
+    font-size: 12px;
+    font-weight: 600;
+    min-height: 44px;
+    padding: 0 12px;
+    border-radius: 999px;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  .size-chip.selected {
+    background: var(--brass-soft);
+    color: var(--brass);
+    box-shadow: inset 0 0 0 1px var(--brass);
+  }
+
+  /* Emotion & Somatic Chips */
+  .mood-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+  .mood-chip {
+    appearance: none;
+    border: 0;
+    background: var(--fill);
+    color: var(--text);
+    font: inherit;
+    text-align: left;
+    min-height: 50px;
+    padding: 7px 12px;
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 1px;
+    transition: transform 120ms ease-out, background 160ms ease-out;
+  }
+  .mood-chip:active { transform: scale(0.97); }
+  .mood-chip.selected {
+    background: var(--brass-soft);
+    box-shadow: inset 0 0 0 1.5px var(--brass);
+  }
+  .mood-name { font-size: 14px; font-weight: 700; line-height: 1.3; }
+  .mood-state {
+    font-size: 12px;
+    font-weight: 600;
+    line-height: 15px;
+    min-height: 15px;
+    color: var(--brass);
+  }
+  .mood-chip.selected.playing .mood-state { color: var(--mint); }
+
+  .mood-none {
+    appearance: none;
+    border: 0;
+    background: transparent;
+    padding: 0;
+    margin: -13px -6px -13px 0;
+    min-height: 44px;
+    min-width: 44px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    flex-shrink: 0;
+    border-radius: 999px;
+  }
+  .mood-none-pill {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 6px 13px;
+    border-radius: 999px;
+    background: var(--fill);
+    color: var(--quiet);
+    font-size: 12px;
+    font-weight: 600;
+    line-height: 1.25;
+    box-shadow: inset 0 0 0 1px transparent;
+    transition: background 150ms ease-out, color 150ms ease-out, box-shadow 150ms ease-out, transform 120ms ease-out;
+  }
+  .mood-none[aria-pressed="true"] .mood-none-pill {
+    background: var(--brass-soft);
+    color: var(--brass);
+    box-shadow: inset 0 0 0 1px rgba(230, 184, 106, 0.55);
+  }
+  .mood-none:active .mood-none-pill { transform: scale(0.95); }
+
+  .somatic-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .som-chip {
+    appearance: none;
+    border: 0;
+    background: var(--fill);
+    color: var(--quiet);
+    font: inherit;
+    font-size: 12px;
+    font-weight: 600;
+    min-height: 44px;
+    padding: 0 12px;
+    border-radius: 999px;
+    cursor: pointer;
+  }
+  .som-chip.selected {
+    background: var(--mint-soft);
+    color: var(--mint);
+    box-shadow: inset 0 0 0 1px var(--mint);
+  }
+
+  .insight-box {
+    margin-top: 10px;
+    padding: 12px 14px;
+    border-radius: var(--radius-sm);
+    background: var(--fill);
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    transition: box-shadow 220ms ease, transform 180ms ease;
+  }
+  .insight-box.pulse {
+    box-shadow: inset 0 0 0 1.5px var(--brass);
+    transform: translateY(-1px);
+  }
+  .insight-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    min-height: 26px;
+  }
+  .insight-meta {
+    align-self: center;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--brass);
+    background: var(--brass-soft);
+    padding: 4px 10px;
+    border-radius: 999px;
+    white-space: nowrap;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .insight-clear {
+    appearance: none;
+    border: 0;
+    background: transparent;
+    color: var(--quiet);
+    font: inherit;
+    font-size: 12px;
+    font-weight: 600;
+    min-height: 44px;
+    padding: 0 8px;
+    margin: -9px -8px -9px 0;
+    border-radius: 999px;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    cursor: pointer;
+    white-space: nowrap;
+    flex-shrink: 0;
+    transition: transform 120ms ease-out, background 150ms ease-out, color 150ms ease-out;
+  }
+  .insight-clear .glyph { width: 13px; height: 13px; }
+  .insight-clear:active { transform: scale(0.96); background: rgba(255, 255, 255, 0.07); color: var(--text); }
+  .insight-quote { margin: 0; font-size: 14px; line-height: 1.6; color: var(--text); }
+  .somatic-guide { font-size: 12.5px; line-height: 1.5; color: var(--mint); }
+
+  /* Mixer */
+  .group-label {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--quiet);
+    margin: 14px 0 6px;
+  }
+  .group-label.first { margin-top: 0; }
+  .mixer-list { display: flex; flex-direction: column; gap: 10px; }
+  .ch-row {
+    background: var(--fill);
+    border-radius: var(--radius-sm);
+    padding: 10px 14px 2px;
+    display: flex;
+    flex-direction: column;
+  }
+  .ch-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+  .ch-name { font-size: 14px; font-weight: 600; }
+  .ch-val { font-size: 12px; color: var(--brass); }
+  input[type="range"].slider {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 100%;
+    height: 44px;
+    margin: 0;
+    background: transparent;
+    outline: none;
+    cursor: pointer;
+  }
+  input[type="range"].slider::-webkit-slider-runnable-track {
+    height: 6px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.14);
+  }
+  input[type="range"].slider::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 22px;
+    height: 22px;
+    margin-top: -8px;
+    border-radius: 50%;
+    background: var(--brass);
+    cursor: pointer;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.4);
+  }
+  input[type="range"].slider::-moz-range-track {
+    height: 6px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.14);
+  }
+  input[type="range"].slider::-moz-range-thumb {
+    width: 22px;
+    height: 22px;
+    border: 0;
+    border-radius: 50%;
+    background: var(--brass);
+  }
+
+  /* Memo, Stats & Export */
+  .memo-input {
+    appearance: none;
+    width: 100%;
+    border: 0;
+    background: var(--fill);
+    color: var(--text);
+    font: inherit;
+    font-size: 14px;
+    min-height: 46px;
+    padding: 12px 14px;
+    border-radius: var(--radius-sm);
+    outline: none;
+  }
+  .memo-input:focus { box-shadow: inset 0 0 0 1.5px var(--brass); }
+  .memo-note { margin: 8px 2px 0; }
+  .btn-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 10px; }
+  .btn-primary, .btn-sec {
+    appearance: none;
+    border: 0;
+    font: inherit;
+    font-size: 14px;
+    min-height: 46px;
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    transition: transform 120ms ease-out;
+  }
+  .btn-primary { background: var(--brass); color: #15120C; font-weight: 700; }
+  .btn-sec { background: var(--fill); color: var(--text); font-weight: 600; }
+  .btn-primary:active, .btn-sec:active { transform: scale(0.97); }
+
+  .stat-strip {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    margin-top: 12px;
+  }
+  .stat-box {
+    background: var(--fill);
+    border-radius: var(--radius-sm);
+    padding: 10px 12px;
+  }
+  .stat-lbl { font-size: 12px; color: var(--quiet); }
+  .stat-val { font-size: 14px; font-weight: 700; margin-top: 2px; color: var(--text); }
+
+  .log-list { display: flex; flex-direction: column; gap: 8px; margin-top: 10px; }
+  .log-item {
+    background: var(--fill);
+    border-radius: var(--radius-sm);
+    padding: 11px 13px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+  .log-main { min-width: 0; flex: 1; }
+  .log-mood { font-size: 13px; font-weight: 700; color: var(--brass); }
+  .log-memo { font-size: 13px; color: var(--text); margin-top: 2px; }
+  .log-date { font-size: 12px; color: var(--quiet); white-space: nowrap; }
+
+  .toast {
+    position: fixed;
+    left: 50%;
+    bottom: calc(24px + env(safe-area-inset-bottom));
+    transform: translateX(-50%) translateY(12px);
+    background: #2C3142;
+    color: #fff;
+    padding: 10px 16px;
+    border-radius: 999px;
+    font-size: 13px;
+    font-weight: 600;
+    white-space: nowrap;
+    max-width: calc(100vw - 32px);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 200ms ease, transform 200ms ease, bottom 200ms ease;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.4);
+    z-index: 55;
+  }
+  .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+  body.has-playbar .toast { bottom: calc(84px + env(safe-area-inset-bottom)); }
+
+  .play-bar {
+    position: fixed;
+    left: 50%;
+    bottom: calc(12px + env(safe-area-inset-bottom));
+    transform: translateX(-50%);
+    width: min(calc(100% - 24px), 620px);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 8px 8px 8px 14px;
+    border-radius: 20px;
+    background: rgba(25, 28, 37, 0.96);
+    box-shadow: 0 0 0 1px rgba(230, 184, 106, 0.35), 0 12px 32px rgba(0, 0, 0, 0.5);
+    backdrop-filter: blur(10px);
+    z-index: 45;
+  }
+  .play-bar-info { display: flex; align-items: center; gap: 8px; min-width: 0; }
+  .play-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--mint);
+    flex-shrink: 0;
+    animation: pulseDot 1.6s ease-in-out infinite;
+  }
+  @keyframes pulseDot { 0%, 100% { opacity: 1; } 50% { opacity: 0.35; } }
+  .play-mood {
+    font-size: 14px;
+    font-weight: 700;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .play-time { font-size: 12px; color: var(--brass); white-space: nowrap; }
+  .play-time.off { color: var(--quiet); }
+  .play-stop {
+    appearance: none;
+    border: 0;
+    min-height: 44px;
+    padding: 0 16px;
+    border-radius: 999px;
+    background: var(--brass);
+    color: #161410;
+    font: inherit;
+    font-size: 14px;
+    font-weight: 700;
+    flex-shrink: 0;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  .play-stop:active { transform: scale(0.96); }
+
+  .modal-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(8, 10, 14, 0.82);
+    backdrop-filter: blur(8px);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    z-index: 60;
+  }
+  .modal-backdrop.open { display: flex; }
+  .modal-card {
+    background: var(--surface);
+    border-radius: var(--radius-card);
+    padding: 16px;
+    max-width: 380px;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .modal-card img {
+    width: 100%;
+    height: auto;
+    border-radius: 12px;
+    display: block;
+  }
+  details.card-details {
+    background: var(--surface);
+    border-radius: var(--radius-card);
+    padding: 6px 20px 16px;
+  }
+  details.card-details summary {
+    list-style: none;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    min-height: 48px;
+    font-size: 15px;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    color: var(--text);
+  }
+  details.card-details summary::-webkit-details-marker { display: none; }
+  details.card-details .summary-right { display: inline-flex; align-items: center; gap: 6px; min-width: 0; }
+  details.card-details .summary-caption { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  details.card-details .chev {
+    display: inline-block;
+    color: var(--quiet);
+    font-size: 13px;
+    line-height: 1;
+    flex-shrink: 0;
+    transition: transform 180ms ease;
+  }
+  details.card-details[open] .chev { transform: rotate(180deg); }
+  details.card-details[open] summary { margin-bottom: 10px; }
+
+  .evidence-list { display: flex; flex-direction: column; gap: 8px; }
+  .evidence-item {
+    background: var(--fill);
+    border-radius: var(--radius-sm);
+    padding: 12px 14px;
+  }
+  .evidence-title {
+    margin: 0 0 5px;
+    font-size: 13.5px;
+    font-weight: 700;
+    line-height: 1.4;
+    color: var(--brass);
+  }
+  .evidence-body { margin: 0; font-size: 13.5px; line-height: 1.65; color: var(--text); }
+  .evidence-body + .evidence-body { margin-top: 6px; }
+  .evidence-body strong { font-weight: 700; }
+  .evidence-note { margin: 10px 2px 0; font-size: 12px; line-height: 1.55; color: var(--quiet); }
+</style>
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true">
+  <symbol id="glyph-play" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></symbol>
+  <symbol id="glyph-repeat" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 2l4 4-4 4"/><path d="M3 11v-1a4 4 0 0 1 4-4h14"/><path d="M7 22l-4-4 4-4"/><path d="M21 13v1a4 4 0 0 1-4 4H3"/></symbol>
+  <symbol id="glyph-timer" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2 2"/><path d="M9 2h6"/></symbol>
+  <symbol id="glyph-download" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></symbol>
+  <symbol id="glyph-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="6" y1="6" x2="18" y2="18"/><line x1="18" y1="6" x2="6" y2="18"/></symbol>
+</svg>
+<div class="app">
+  <div class="col-left">
+    <header class="top-bar">
+      <div class="brand">
+        <div>
+          <div class="brand-name">싱잉볼 사운드룸</div>
+          <div class="brand-sub">감정 고르면 바로 소리가 울려요</div>
+        </div>
+      </div>
+      <span class="caption mono" id="audio-status">대기 중</span>
+    </header>
+
+    <section class="stage">
+      <div class="bowl-stage">
+        <canvas id="rippleCanvas" width="176" height="176"></canvas>
+        <div class="bowl-wrap" id="bowl-tap" role="button" tabindex="0" aria-label="싱잉볼 두드리거나 길게 누르기">
+          <div class="breath-ring" id="breath-ring"></div>
+          <svg class="bowl-svg" viewBox="0 0 200 200" aria-hidden="true">
+            <defs>
+              <radialGradient id="brassGrad" cx="38%" cy="32%" r="68%">
+                <stop offset="0%" stop-color="#FCE4A6"/>
+                <stop offset="48%" stop-color="#D9A34E"/>
+                <stop offset="100%" stop-color="#7B531B"/>
+              </radialGradient>
+              <radialGradient id="innerGrad" cx="50%" cy="45%" r="55%">
+                <stop offset="0%" stop-color="#4A3416"/>
+                <stop offset="100%" stop-color="#221709"/>
+              </radialGradient>
+            </defs>
+            <circle cx="100" cy="100" r="82" fill="url(#brassGrad)"/>
+            <circle cx="100" cy="100" r="66" fill="url(#innerGrad)"/>
+            <circle cx="100" cy="100" r="52" fill="none" stroke="rgba(252,228,166,0.22)" stroke-width="1.5"/>
+            <circle cx="100" cy="100" r="24" fill="none" stroke="rgba(252,228,166,0.16)" stroke-width="1"/>
+          </svg>
+        </div>
+      </div>
+      <div class="stage-hint" id="stage-hint">그릇을 탭하면 타종, 감정을 누르면 재생돼요</div>
+      <canvas id="waveCanvas" width="600" height="56" aria-hidden="true"></canvas>
+      <div class="stage-controls">
+        <button class="pill-btn idle" id="btn-master" type="button" aria-label="감정을 고르면 재생할 수 있어요">
+          <span id="master-label">재생 대기</span>
+        </button>
+        <button class="pill-btn" id="btn-breath" type="button">
+          <svg class="glyph" aria-hidden="true"><use href="#glyph-repeat"></use></svg>
+          <span id="breath-label">4-7-8 호흡</span>
+        </button>
+        <button class="pill-btn" id="btn-timer" type="button">
+          <svg class="glyph" aria-hidden="true"><use href="#glyph-timer"></use></svg>
+          <span id="timer-label">타이머 5분</span>
+        </button>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="card-head">
+        <h2 class="card-title">1. 지금 어떤 마음인가요?</h2>
+        <button class="mood-none" id="btn-none-mood" type="button" aria-pressed="true" aria-label="감정 선택 없음">
+          <span class="mood-none-pill">없음</span>
+        </button>
+      </div>
+      <div class="mood-grid" id="mood-grid"></div>
+      <div class="insight-box" id="insight-box">
+        <div class="insight-head" id="insight-head" hidden>
+          <div class="insight-meta mono" id="active-hz"></div>
+          <button class="insight-clear" id="btn-clear-mood" type="button" aria-label="선택한 감정 해제">
+            <svg class="glyph" aria-hidden="true"><use href="#glyph-close"></use></svg>
+            <span>선택 해제</span>
+          </button>
+        </div>
+        <p class="insight-quote serif" id="insight-quote">지금 마음에 가까운 감정을 눌러 보세요</p>
+        <div class="somatic-guide" id="somatic-guide" hidden></div>
+      </div>
+    </section>
+  </div>
+
+  <div class="col-right">
+    <details class="card-details" id="details-refine">
+      <summary>
+        <span>2. 소리 다듬기</span>
+        <span class="summary-right">
+          <span class="caption summary-caption">그릇 크기 · 신체 감각 · 믹서</span>
+          <span class="chev" aria-hidden="true">▾</span>
+        </span>
+      </summary>
+      <div class="group-label first">그릇 크기</div>
+      <div class="bowl-sizes" id="bowl-sizes">
+        <button class="size-chip" type="button" data-mult="0.5">낮고 깊게 (0.5x)</button>
+        <button class="size-chip selected" type="button" data-mult="1">표준 (1.0x)</button>
+        <button class="size-chip" type="button" data-mult="1.5">높고 맑게 (1.5x)</button>
+      </div>
+      <div class="group-label">신체 감각</div>
+      <div class="somatic-row" id="somatic-row"></div>
+      <div class="group-label">사운드 믹서</div>
+      <div class="mixer-list">
+        <div class="ch-row">
+          <div class="ch-top">
+            <span class="ch-name">싱잉볼 자동 공명</span>
+            <span class="ch-val mono" id="val-bowl">70%</span>
+          </div>
+          <input type="range" class="slider" id="sl-bowl" min="0" max="100" value="70" aria-label="싱잉볼 자동 공명 볼륨">
+        </div>
+        <div class="ch-row">
+          <div class="ch-top">
+            <span class="ch-name">창밖 빗소리 (핑크 노이즈)</span>
+            <span class="ch-val mono" id="val-rain">50%</span>
+          </div>
+          <input type="range" class="slider" id="sl-rain" min="0" max="100" value="50" aria-label="빗소리 볼륨">
+        </div>
+        <div class="ch-row">
+          <div class="ch-top">
+            <span class="ch-name">모닥불 장작 (브라운 노이즈)</span>
+            <span class="ch-val mono" id="val-fire">15%</span>
+          </div>
+          <input type="range" class="slider" id="sl-fire" min="0" max="100" value="15" aria-label="모닥불 볼륨">
+        </div>
+        <div class="ch-row">
+          <div class="ch-top">
+            <span class="ch-name" id="lbl-binaural">알파파 (10 Hz)</span>
+            <span class="ch-val mono" id="val-wave">35%</span>
+          </div>
+          <input type="range" class="slider" id="sl-wave" min="0" max="100" value="35" aria-label="파형 볼륨">
+        </div>
+      </div>
+    </details>
+
+    <section class="card">
+      <div class="card-head">
+        <h2 class="card-title">3. 오늘의 처방 기록 &amp; PNG 카드 저장</h2>
+        <span class="caption">1080×1350</span>
+      </div>
+      <input type="text" class="memo-input" id="memo-input" maxlength="60" placeholder="지금 머릿속에 맴도는 한 줄 (선택)">
+      <p class="caption memo-note">메모와 처방 기록은 이 기기에 저장됩니다.</p>
+      <div class="btn-row">
+        <button class="btn-sec" id="btn-save-log" type="button">기록 남기기</button>
+        <button class="btn-primary" id="btn-export-png" type="button">
+          <svg class="glyph" aria-hidden="true"><use href="#glyph-download"></use></svg>
+          <span>처방 카드 저장</span>
+        </button>
+      </div>
+      <div class="stat-strip" id="stat-strip"></div>
+      <div class="log-list" id="log-list"></div>
+    </section>
+
+    <details class="card-details" id="details-evidence">
+      <summary>
+        <span>4. 주파수 · 심리학 근거 안내</span>
+        <span class="summary-right">
+          <span class="caption summary-caption">근거와 한계</span>
+          <span class="chev" aria-hidden="true">▾</span>
+        </span>
+      </summary>
+      <div class="evidence-list">
+        <div class="evidence-item">
+          <div class="evidence-title">감정 이름붙이기 (Affect Labeling)</div>
+          <p class="evidence-body">감정을 언어로 이름 붙이면 편도체의 과활성이 줄고 전전두엽의 조절이 활성화된다는 연구가 있어요. Lieberman 등(2007, <em>Psychological Science</em>)의 연구가 대표적이고, 이후 연구에서도 같은 방향의 결과가 보고됐어요. 이 앱의 감정 선택과 한 줄 요약이 이 원리를 겨냥한 부분이에요.</p>
+        </div>
+        <div class="evidence-item">
+          <div class="evidence-title">느린 호흡 (4-7-8 호흡)</div>
+          <p class="evidence-body">숨을 내쉬는 시간을 들이쉬는 시간보다 길게 가져가는 느린 호흡은 부교감신경을 활성화하고 심박수를 안정시키는 데 도움을 주는 생리적 원리예요. 4-7-8은 4초 들이쉬고, 7초 머금은 뒤, 8초 동안 길게 내쉬는 리듬이에요.</p>
+        </div>
+        <div class="evidence-item">
+          <div class="evidence-title">솔페지오 주파수 (396·417·432·528·639 Hz)</div>
+          <p class="evidence-body">명상·음향 전통에서 쓰여 온 음높이예요. <strong>특정 감정을 직접 치료한다는 의학적·임상적 근거는 제한적이고, 개인차가 커요.</strong> 편안하게 느껴지는 음높이와 분위기로 듣는 용도로 봐 주세요.</p>
+        </div>
+        <div class="evidence-item">
+          <div class="evidence-title">바이노럴 비트 (세타·알파·슈만 공명·저베타)</div>
+          <p class="evidence-body">양쪽 귀에 미세하게 다른 주파수를 동시에 들려주면 뇌가 두 귀의 차이 주파수를 인지하는 현상이에요. <strong>이어폰으로 들어야 잘 체감돼요.</strong> 일부 소규모 이완 연구가 있지만, 연구 규모가 작고 결과가 엇갈려 근거는 아직 충분하지 않아요. 앱의 파형(세타·알파·저베타)과 슈만 공명(7.83 Hz) 라벨은 그 차이 주파수를 감정에 맞춰 고른 것이에요.</p>
+        </div>
+      </div>
+      <p class="evidence-note">이 앱은 의료 기기가 아니며, 진단이나 치료를 대신하지 않아요. 불안·불면 같은 상태가 오래 이어지면 전문가 상담을 권해요.</p>
+    </details>
+  </div>
+
+  <section class="card" style="grid-column: 1 / -1; margin-top: 8px;">
+    <div class="card-head">
+      <h2 class="card-title">이 도구의 심리학적 원리</h2>
+      <span class="caption">싱잉볼 사운드룸</span>
+    </div>
+    <p class="insight-quote" style="color: var(--quiet); font-size: 13.5px;">
+      <strong style="color: var(--text);">1. 감정 이름붙이기 (Affect Labeling)</strong> — UCLA 심리학과 Matthew Lieberman 연구팀(2007)의 fMRI 실험에 따르면, 막연히 불쾌하거나 불안할 때 그 감정에 구체적인 단어(‘막막한 불안’, ‘사람에 치인 날’)를 붙이는 것만으로도 공포·각성 중추인 편도체(Amygdala)의 과활성이 가라앉고 전전두엽의 자기조절 회로가 켜집니다.<br><br>
+      <strong style="color: var(--text);">2. 비정수배음 싱잉볼 &amp; 4-7-8 호흡</strong> — 금속 싱잉볼의 1.0x·2.756x·5.404x 비정수배음과 느린 진폭 맥놀이는 흩어진 주의를 현재의 청각 감각으로 끌어옵니다(청각적 그라운딩). 여기에 4초 흡기 · 7초 멈춤 · 8초 호기의 4-7-8 리듬을 겹치면 부교감신경(미주신경)이 활성화되어 심박수와 근긴장을 낮추는 데 도움을 줍니다.
+    </p>
+  </section>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<div class="play-bar" id="play-bar" hidden>
+  <div class="play-bar-info">
+    <span class="play-dot" aria-hidden="true"></span>
+    <span class="play-mood" id="playbar-mood"></span>
+    <span class="play-time mono" id="playbar-time"></span>
+  </div>
+  <button class="play-stop" id="playbar-stop" type="button">소리 끄기</button>
+</div>
+
+<div class="modal-backdrop" id="png-modal" role="dialog" aria-modal="true" aria-label="처방 카드 미리보기">
+  <div class="modal-card">
+    <div class="card-head" style="margin-bottom:0;">
+      <h3 class="card-title">오늘의 마음 처방전 (1080×1350)</h3>
+      <span class="caption">길게 눌러 저장 가능</span>
+    </div>
+    <img id="png-preview-img" alt="오늘의 마음 처방전 카드">
+    <div class="btn-row" style="margin-top:0;">
+      <button class="btn-sec" id="btn-close-modal" type="button">닫기</button>
+      <a class="btn-primary" id="btn-download-modal" download="singing-bowl-prescription.png" style="text-decoration:none;">파일 저장</a>
+    </div>
+  </div>
+</div>
+
+<script>
+(function() {
+  var MOODS = [
+    {
+      id: "anxiety",
+      name: "막막한 불안",
+      hz: 432,
+      waveHz: 10,
+      waveName: "알파파 (10 Hz)",
+      mix: [70, 50, 15, 35],
+      quote: "불안을 없애려 싸우지 말고 '지금 막막한 불안이 왔구나' 하고 이름만 붙여 주세요. 편도체의 과열은 명명하는 순간부터 내려앉아요."
+    },
+    {
+      id: "insomnia",
+      name: "잠 안 오는 밤",
+      hz: 396,
+      waveHz: 4,
+      waveName: "세타파 (4 Hz)",
+      mix: [60, 35, 55, 30],
+      quote: "잠들어야 한다는 압박이 오히려 각성을 키워요. 4-7-8 호흡 리듬과 장작 소리에 주의만 가볍게 얹어 두세요."
+    },
+    {
+      id: "people",
+      name: "사람에 치인 날",
+      hz: 528,
+      waveHz: 7.83,
+      waveName: "슈만 공명 (7.83 Hz)",
+      mix: [75, 45, 25, 25],
+      quote: "타인의 말과 표정을 내 안까지 들여보낸 하루였어요. 이제 화면 밖의 소음을 끄고 내 마음의 경계선을 다시 그을 시간이에요."
+    },
+    {
+      id: "burnout",
+      name: "번아웃·무기력",
+      hz: 417,
+      waveHz: 6,
+      waveName: "깊은 세타 (6 Hz)",
+      mix: [65, 60, 20, 30],
+      quote: "게을러진 게 아니라 회복 버튼이 한동안 안 눌렸을 뿐이에요. 딱 3분, 아무 생산성도 없는 소리에 기대어 보세요."
+    },
+    {
+      id: "focus",
+      name: "산만한 집중",
+      hz: 639,
+      waveHz: 14,
+      waveName: "저베타파 (14 Hz)",
+      mix: [40, 70, 10, 40],
+      quote: "해야 할 일이 여러 갈래일수록 뇌는 전환 비용으로 지쳐요. 일정한 빗소리가 바깥 자극을 가려 줄 거예요."
+    },
+    {
+      id: "excited",
+      name: "그냥, 나 기대돼",
+      hz: 528,
+      waveHz: 12,
+      waveName: "맑은 알파 (12 Hz)",
+      mix: [80, 20, 30, 25],
+      quote: "불안과 설렘은 심장 뛰는 속도까지 닮아 있어요. '나 지금 긴장돼' 대신 '나 기대돼'라고 부르면 몸이 도전 모드로 바뀝니다."
+    }
+  ];
+
+  var SOMATICS = [
+    { id: "neck", name: "목·어깨 긴장", guide: "신체 그라운딩: 어깨를 귀까지 3초 올렸다가 툭 떨어뜨리세요. 3번만 반복해도 승모근 혈류가 풀려요." },
+    { id: "chest", name: "가슴 답답함", guide: "신체 그라운딩: 한 손을 가슴 중앙에 얹고, 내쉬는 숨을 들이마시는 숨보다 2배 길게 빼 보세요." },
+    { id: "head", name: "머리 멍함", guide: "신체 그라운딩: 턱에 들어간 힘을 풀고 어금니 사이를 살짝 띄우세요. 시선은 화면 밖 먼 곳을 5초 봅니다." },
+    { id: "eyes", name: "눈의 피로", guide: "신체 그라운딩: 두 손바닥을 비벼 따뜻하게 만든 뒤 감은 눈 위에 10초간 가볍게 덮어 주세요." }
+  ];
+
+  var DEFAULT_HZ = 432, DEFAULT_WAVE_HZ = 10;
+  var MASTER_LEVEL = 0.85;
+  var FADE_SEC = 12;
+  var IDLE_HINT = "그릇을 탭하면 타종, 감정을 누르면 재생돼요";
+
+  var selectedMood = null;
+  var selectedSomatic = null;
+  var bowlMult = 1.0;
+
+  var ctx = null, masterGain = null, analyser = null;
+  var bowlGain = null, rainGain = null, fireGain = null, waveGain = null;
+  var waveOscL = null, waveOscR = null;
+  var rubNodes = null;
+  var rubTimer = null;
+  var isPlaying = false;
+  var autoChimeTimer = null;
+  var bowlCloseTimer = null;
+  var breathTimer = null, breathActive = false;
+  var timerMinutes = 5, timerCountdown = null, timerLeftSec = 0, fadeStarted = false;
+  var ripples = [];
+  var waveShown = false;
+
+  function esc(s) {
+    return String(s == null ? "" : s)
+      .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+  }
+
+  function showToast(msg) {
+    var t = document.getElementById("toast");
+    t.textContent = msg;
+    t.classList.add("show");
+    clearTimeout(t._tid);
+    t._tid = setTimeout(function() { t.classList.remove("show"); }, 2200);
+  }
+
+  function fmtTime(sec) {
+    var m = Math.floor(sec / 60), s = sec % 60;
+    return (m < 10 ? "0" : "") + m + ":" + (s < 10 ? "0" : "") + s;
+  }
+
+  function audioAvailable() {
+    return !!(window.AudioContext || window.webkitAudioContext);
+  }
+
+  function ensureAudio() {
+    var AC = window.AudioContext || window.webkitAudioContext;
+    if (!AC) {
+      document.getElementById("audio-status").textContent = "무음 모드";
+      return false;
+    }
+    if (!ctx) {
+      try {
+        ctx = new AC();
+      } catch (e) {
+        document.getElementById("audio-status").textContent = "무음 모드";
+        return false;
+      }
+      masterGain = ctx.createGain();
+      masterGain.gain.value = MASTER_LEVEL;
+      analyser = ctx.createAnalyser();
+      analyser.fftSize = 256;
+      masterGain.connect(analyser);
+      analyser.connect(ctx.destination);
+
+      bowlGain = ctx.createGain(); bowlGain.gain.value = 0; bowlGain.connect(masterGain);
+      rainGain = ctx.createGain(); rainGain.gain.value = 0; rainGain.connect(masterGain);
+      fireGain = ctx.createGain(); fireGain.gain.value = 0; fireGain.connect(masterGain);
+      waveGain = ctx.createGain(); waveGain.gain.value = 0; waveGain.connect(masterGain);
+
+      setupNoiseChannels();
+      setupWaveChannel();
+    }
+    if (ctx.state === "suspended") {
+      try {
+        var p = ctx.resume();
+        if (p && typeof p.catch === "function") p.catch(function() {});
+      } catch (e) {}
+    }
+    return true;
+  }
+
+  function safeResume() {
+    if (!ctx || ctx.state !== "suspended") return Promise.resolve();
+    try {
+      var p = ctx.resume();
+      return (p && typeof p.then === "function") ? p : Promise.resolve();
+    } catch (e) {
+      return Promise.reject(e);
+    }
+  }
+
+  function holdGain(param, t) {
+    if (typeof param.cancelAndHoldAtTime === "function") param.cancelAndHoldAtTime(t);
+    else param.cancelScheduledValues(t);
+  }
+
+  function resetMasterGain() {
+    if (!ctx || !masterGain) return;
+    var now = ctx.currentTime;
+    holdGain(masterGain.gain, now);
+    masterGain.gain.setValueAtTime(MASTER_LEVEL, now);
+    fadeStarted = false;
+  }
+
+  function beginFade(secondsLeft) {
+    if (!ctx || !masterGain || fadeStarted) return;
+    fadeStarted = true;
+    var now = ctx.currentTime;
+    var cur = masterGain.gain.value;
+    holdGain(masterGain.gain, now);
+    masterGain.gain.setValueAtTime(cur, now);
+    masterGain.gain.linearRampToValueAtTime(0.0001, now + Math.max(1, secondsLeft));
+  }
+
+  function setupNoiseChannels() {
+    var sr = ctx.sampleRate, len = sr * 2;
+    var pinkBuf = ctx.createBuffer(1, len, sr);
+    var pOut = pinkBuf.getChannelData(0);
+    var b0=0,b1=0,b2=0,b3=0,b4=0,b5=0,b6=0;
+    for (var i = 0; i < len; i++) {
+      var w = Math.random() * 2 - 1;
+      b0 = 0.99886*b0 + w*0.0555179; b1 = 0.99332*b1 + w*0.0750759;
+      b2 = 0.96900*b2 + w*0.1538520; b3 = 0.86650*b3 + w*0.3104856;
+      b4 = 0.55000*b4 + w*0.5329522; b5 = -0.7616*b5 - w*0.0168980;
+      pOut[i] = (b0+b1+b2+b3+b4+b5+b6+w*0.5362) * 0.16;
+      b6 = w * 0.115926;
+    }
+    var rainSrc = ctx.createBufferSource();
+    rainSrc.buffer = pinkBuf; rainSrc.loop = true;
+    var rainFilter = ctx.createBiquadFilter();
+    rainFilter.type = "lowpass"; rainFilter.frequency.value = 1800;
+    rainSrc.connect(rainFilter); rainFilter.connect(rainGain); rainSrc.start();
+
+    var fireBuf = ctx.createBuffer(1, len, sr);
+    var fOut = fireBuf.getChannelData(0), lastOut = 0;
+    for (var j = 0; j < len; j++) {
+      var w2 = Math.random() * 2 - 1;
+      lastOut = (lastOut + 0.02 * w2) / 1.02;
+      var crackle = Math.random() < 0.0007 ? Math.random() * 0.35 : 0;
+      fOut[j] = lastOut * 1.4 + crackle;
+    }
+    var fireSrc = ctx.createBufferSource();
+    fireSrc.buffer = fireBuf; fireSrc.loop = true;
+    var fireFilter = ctx.createBiquadFilter();
+    fireFilter.type = "lowpass"; fireFilter.frequency.value = 520;
+    fireSrc.connect(fireFilter); fireFilter.connect(fireGain); fireSrc.start();
+  }
+
+  function setupWaveChannel() {
+    var baseHz = 180;
+    var wHz = selectedMood ? selectedMood.waveHz : DEFAULT_WAVE_HZ;
+    waveOscL = ctx.createOscillator();
+    waveOscR = ctx.createOscillator();
+    waveOscL.type = "sine"; waveOscR.type = "sine";
+    waveOscL.frequency.value = baseHz;
+    waveOscR.frequency.value = baseHz + wHz;
+    if (ctx.createStereoPanner) {
+      var panL = ctx.createStereoPanner(); panL.pan.value = -0.75;
+      var panR = ctx.createStereoPanner(); panR.pan.value = 0.75;
+      waveOscL.connect(panL); panL.connect(waveGain);
+      waveOscR.connect(panR); panR.connect(waveGain);
+    } else {
+      waveOscL.connect(waveGain);
+      waveOscR.connect(waveGain);
+    }
+    waveOscL.start(); waveOscR.start();
+  }
+
+  function addRipple(color) {
+    var rc = document.getElementById("rippleCanvas");
+    var size = rc.width || 176;
+    var k = size / 240;
+    ripples.push({ r: 62 * k, step: 0.9 * k, alpha: 0.75, color: color || "#E6B86A" });
+  }
+
+  function bowlLevel() {
+    var b = parseInt(document.getElementById("sl-bowl").value, 10) / 100;
+    return isNaN(b) ? 0.7 : b;
+  }
+
+  function openBowlGainForTap() {
+    if (!ctx || !bowlGain) return;
+    var now = ctx.currentTime;
+    holdGain(bowlGain.gain, now);
+    bowlGain.gain.setTargetAtTime(bowlLevel() * 0.9, now, 0.03);
+    clearTimeout(bowlCloseTimer);
+    bowlCloseTimer = setTimeout(function() {
+      if (!isPlaying && !rubNodes && ctx && bowlGain) {
+        bowlGain.gain.setTargetAtTime(0, ctx.currentTime, 0.25);
+      }
+    }, 6800);
+  }
+
+  function strikeBowl(freq, strength) {
+    addRipple("#E6B86A");
+    if (!ensureAudio()) return;
+    if (!isPlaying && !rubNodes) openBowlGainForTap();
+    var now = ctx.currentTime;
+    var baseHz = freq || (selectedMood ? selectedMood.hz : DEFAULT_HZ);
+    var f0 = baseHz * bowlMult;
+    var amp = (strength || 1) * bowlLevel();
+    if (amp <= 0.01) amp = 0.35;
+
+    var partials = [
+      { mult: 1.0, gain: 0.34, decay: 6.4 },
+      { mult: 1.003, gain: 0.22, decay: 5.9 },
+      { mult: 2.756, gain: 0.14, decay: 4.1 },
+      { mult: 5.404, gain: 0.06, decay: 2.6 }
+    ];
+    partials.forEach(function(p) {
+      var osc = ctx.createOscillator(), g = ctx.createGain();
+      osc.type = "sine";
+      osc.frequency.setValueAtTime(f0 * p.mult, now);
+      g.gain.setValueAtTime(0.0001, now);
+      g.gain.linearRampToValueAtTime(p.gain * amp, now + 0.035);
+      g.gain.exponentialRampToValueAtTime(0.0001, now + p.decay);
+      osc.connect(g); g.connect(bowlGain);
+      osc.start(now); osc.stop(now + p.decay + 0.1);
+    });
+
+    var wrap = document.getElementById("bowl-tap");
+    wrap.classList.add("struck");
+    setTimeout(function() { wrap.classList.remove("struck"); }, 160);
+  }
+
+  function startRubbing() {
+    if (!ensureAudio() || rubNodes) return;
+    clearTimeout(bowlCloseTimer);
+    if (!isPlaying) openBowlGainForTap();
+    var now = ctx.currentTime;
+    var f0 = (selectedMood ? selectedMood.hz : DEFAULT_HZ) * bowlMult;
+    var o1 = ctx.createOscillator(), o2 = ctx.createOscillator(), g = ctx.createGain();
+    o1.type = "sine"; o2.type = "sine";
+    o1.frequency.setValueAtTime(f0, now);
+    o2.frequency.setValueAtTime(f0 * 2.756, now);
+    g.gain.setValueAtTime(0.0001, now);
+    g.gain.linearRampToValueAtTime(0.22, now + 1.1);
+    o1.connect(g); o2.connect(g); g.connect(bowlGain);
+    o1.start(now); o2.start(now);
+    rubNodes = { o1: o1, o2: o2, g: g };
+    document.getElementById("bowl-tap").classList.add("rubbing");
+    document.getElementById("stage-hint").textContent = "테두리 공명이 서서히 차오르고 있어요";
+    addRipple("#7FD4B6");
+  }
+
+  function stopRubbing() {
+    clearTimeout(rubTimer);
+    if (!rubNodes || !ctx) return;
+    var now = ctx.currentTime;
+    rubNodes.g.gain.setTargetAtTime(0.0001, now, 0.45);
+    var old = rubNodes;
+    rubNodes = null;
+    setTimeout(function() {
+      try { old.o1.stop(); old.o2.stop(); } catch (e) {}
+      if (!isPlaying && !rubNodes && ctx && bowlGain) {
+        bowlGain.gain.setTargetAtTime(0, ctx.currentTime, 0.2);
+      }
+    }, 1900);
+    document.getElementById("bowl-tap").classList.remove("rubbing");
+    if (!breathActive) {
+      document.getElementById("stage-hint").textContent = "짧게 탭하면 타종, 길게 누르면 공명";
+    }
+  }
+
+  function applyVolumes() {
+    if (!ctx) return;
+    var now = ctx.currentTime;
+    var b = bowlLevel();
+    var r = parseInt(document.getElementById("sl-rain").value, 10) / 100;
+    var f = parseInt(document.getElementById("sl-fire").value, 10) / 100;
+    var w = parseInt(document.getElementById("sl-wave").value, 10) / 100;
+
+    if (isPlaying) {
+      bowlGain.gain.setTargetAtTime(b, now, 0.08);
+      rainGain.gain.setTargetAtTime(r * 0.85, now, 0.12);
+      fireGain.gain.setTargetAtTime(f * 0.75, now, 0.12);
+      waveGain.gain.setTargetAtTime(w * 0.22, now, 0.12);
+    } else {
+      bowlGain.gain.setTargetAtTime(0, now, 0.08);
+      rainGain.gain.setTargetAtTime(0, now, 0.12);
+      fireGain.gain.setTargetAtTime(0, now, 0.12);
+      waveGain.gain.setTargetAtTime(0, now, 0.12);
+    }
+    if (waveOscR) waveOscR.frequency.setTargetAtTime(180 + (selectedMood ? selectedMood.waveHz : DEFAULT_WAVE_HZ), now, 0.1);
+  }
+
+  function stopAllGains() {
+    if (!ctx) return;
+    var now = ctx.currentTime;
+    [bowlGain, rainGain, fireGain, waveGain].forEach(function(g) {
+      if (!g) return;
+      holdGain(g.gain, now);
+      g.gain.setTargetAtTime(0, now, 0.06);
+    });
+  }
+
+  function updateMoodMeta() {
+    var head = document.getElementById("insight-head");
+    var meta = document.getElementById("active-hz");
+    if (!selectedMood) {
+      head.hidden = true;
+      meta.hidden = true;
+      meta.textContent = "";
+      return;
+    }
+    head.hidden = false;
+    meta.hidden = false;
+    meta.textContent = Math.round(selectedMood.hz * bowlMult) + " Hz · " + selectedMood.waveName;
+  }
+
+  function updateMasterButton() {
+    var btn = document.getElementById("btn-master");
+    var lbl = document.getElementById("master-label");
+    var soundOn = isPlaying || breathActive;
+    btn.classList.toggle("active", soundOn);
+    if (soundOn) {
+      btn.classList.remove("idle");
+      lbl.textContent = "소리 끄기";
+      btn.setAttribute("aria-label", "소리 끄기");
+    } else if (selectedMood) {
+      btn.classList.remove("idle");
+      lbl.textContent = "다시 재생";
+      btn.setAttribute("aria-label", "다시 재생");
+    } else {
+      btn.classList.add("idle");
+      lbl.textContent = "재생 대기";
+      btn.setAttribute("aria-label", "감정을 고르면 재생할 수 있어요");
+    }
+  }
+
+  function updateMoodChips() {
+    document.querySelectorAll(".mood-chip").forEach(function(c) {
+      var sel = !!(selectedMood && c.getAttribute("data-id") === selectedMood.id);
+      c.classList.toggle("selected", sel);
+      c.classList.toggle("playing", sel && isPlaying);
+      c.setAttribute("aria-pressed", sel ? "true" : "false");
+      var st = c.querySelector(".mood-state");
+      if (st) st.textContent = sel ? (isPlaying ? "재생 중" : "일시정지") : "";
+    });
+    document.querySelectorAll(".som-chip").forEach(function(c) {
+      var sel = !!(selectedSomatic && c.getAttribute("data-id") === selectedSomatic.id);
+      c.classList.toggle("selected", sel);
+      c.setAttribute("aria-pressed", sel ? "true" : "false");
+    });
+    var noneBtn = document.getElementById("btn-none-mood");
+    if (noneBtn) noneBtn.setAttribute("aria-pressed", selectedMood ? "false" : "true");
+  }
+
+  function updatePlayBar() {
+    var bar = document.getElementById("play-bar");
+    document.body.classList.toggle("has-playbar", isPlaying);
+    bar.hidden = !isPlaying;
+    if (!isPlaying) return;
+    document.getElementById("playbar-mood").textContent = selectedMood ? selectedMood.name : "";
+    var timeEl = document.getElementById("playbar-time");
+    if (timerLeftSec > 0) {
+      timeEl.textContent = fmtTime(timerLeftSec) + " 남음";
+      timeEl.classList.remove("off");
+    } else {
+      timeEl.textContent = "타이머 꺼짐";
+      timeEl.classList.add("off");
+    }
+  }
+
+  function updateTimerUI() {
+    var btn = document.getElementById("btn-timer");
+    var lbl = document.getElementById("timer-label");
+    btn.classList.toggle("active", timerLeftSec > 0);
+    lbl.textContent = timerLeftSec > 0 ? fmtTime(timerLeftSec) : "타이머 5분";
+  }
+
+  function updatePlaybackUI() {
+    var statusEl = document.getElementById("audio-status");
+    if (!audioAvailable()) statusEl.textContent = "무음 모드";
+    else if (isPlaying) statusEl.textContent = "재생 중";
+    else if (breathActive) statusEl.textContent = "호흡 중";
+    else statusEl.textContent = selectedMood ? "일시정지" : "대기 중";
+    updateMasterButton();
+    updateMoodChips();
+    updatePlayBar();
+    updateTimerUI();
+  }
+
+  function clearTimerState() {
+    clearInterval(timerCountdown);
+    timerCountdown = null;
+    timerLeftSec = 0;
+    updateTimerUI();
+    updatePlayBar();
+  }
+
+  function playStart() {
+    if (!ctx || !masterGain) return;
+    var now = ctx.currentTime;
+    holdGain(masterGain.gain, now);
+    masterGain.gain.setValueAtTime(MASTER_LEVEL, now);
+    fadeStarted = false;
+    applyVolumes();
+    strikeBowl(selectedMood.hz, 0.95);
+    clearInterval(autoChimeTimer);
+    autoChimeTimer = setInterval(function() {
+      if (isPlaying && parseInt(document.getElementById("sl-bowl").value, 10) > 0) {
+        strikeBowl(selectedMood.hz, 0.72);
+      }
+    }, 9500);
+  }
+
+  function stopPlayback(resetTimerFlag) {
+    clearInterval(autoChimeTimer); autoChimeTimer = null;
+    clearTimeout(bowlCloseTimer); bowlCloseTimer = null;
+    isPlaying = false;
+    stopAllGains();
+    if (resetTimerFlag) clearTimerState();
+    resetMasterGain();
+    updatePlaybackUI();
+  }
+
+  function startPlayback() {
+    if (isPlaying) return;
+    if (!selectedMood) { showToast("감정을 먼저 골라 주세요"); return; }
+    if (!ensureAudio()) {
+      showToast("이 기기에서는 소리를 낼 수 없어요");
+      updatePlaybackUI();
+      return;
+    }
+    isPlaying = true;
+    updatePlaybackUI();
+    safeResume().then(function() {
+      if (!isPlaying) return;
+      playStart();
+    }).catch(function() {
+      if (!isPlaying) return;
+      isPlaying = false;
+      updatePlaybackUI();
+      showToast("소리를 시작하지 못했어요");
+    });
+  }
+
+  function stopAllSound() {
+    if (breathActive) stopBreath();
+    if (isPlaying) {
+      stopPlayback(true);
+    } else {
+      clearTimeout(bowlCloseTimer); bowlCloseTimer = null;
+      clearTimerState();
+      stopAllGains();
+      resetMasterGain();
+    }
+    updatePlaybackUI();
+  }
+
+  function toggleMaster() {
+    if (isPlaying || breathActive) { stopAllSound(); return; }
+    startPlayback();
+  }
+
+  function pulseInsight() {
+    var box = document.querySelector(".insight-box");
+    if (!box) return;
+    box.classList.remove("pulse");
+    void box.offsetWidth;
+    box.classList.add("pulse");
+    clearTimeout(box._pid);
+    box._pid = setTimeout(function() { box.classList.remove("pulse"); }, 450);
+  }
+
+  function selectMood(mood, fromUser) {
+    selectedMood = mood;
+    document.getElementById("insight-quote").textContent = mood.quote;
+    document.getElementById("lbl-binaural").textContent = mood.waveName;
+    updateMoodMeta();
+
+    var sliders = ["sl-bowl", "sl-rain", "sl-fire", "sl-wave"];
+    var vals = ["val-bowl", "val-rain", "val-fire", "val-wave"];
+    mood.mix.forEach(function(v, idx) {
+      document.getElementById(sliders[idx]).value = v;
+      document.getElementById(vals[idx]).textContent = v + "%";
+    });
+    updateMoodChips();
+    updateMasterButton();
+    applyVolumes();
+    if (fromUser) {
+      pulseInsight();
+      if (!isPlaying) {
+        startPlayback();
+      } else {
+        strikeBowl(mood.hz, 0.9);
+        updatePlaybackUI();
+      }
+      if (isPlaying) showToast(mood.name + " · 재생 중");
+    }
+  }
+
+  function selectSomatic(som, fromUser) {
+    selectedSomatic = som;
+    var guide = document.getElementById("somatic-guide");
+    guide.textContent = som.guide;
+    guide.hidden = false;
+    updateMoodChips();
+    if (fromUser) {
+      pulseInsight();
+      showToast(som.name + " · 그라운딩 안내");
+    }
+  }
+
+  function deselectMood(fromUser) {
+    if (!selectedMood) return;
+    var prevName = selectedMood.name;
+    if (isPlaying) {
+      stopPlayback(true);
+    } else {
+      clearTimerState();
+      if (!breathActive) {
+        clearTimeout(bowlCloseTimer); bowlCloseTimer = null;
+        stopAllGains();
+      }
+      resetMasterGain();
+    }
+    selectedMood = null;
+    selectedSomatic = null;
+    var guide = document.getElementById("somatic-guide");
+    guide.hidden = true;
+    guide.textContent = "";
+    document.getElementById("insight-quote").textContent = "지금 마음에 가까운 감정을 눌러 보세요";
+    document.getElementById("lbl-binaural").textContent = "알파파 (10 Hz)";
+    var sliders = ["sl-bowl", "sl-rain", "sl-fire", "sl-wave"];
+    var vals = ["val-bowl", "val-rain", "val-fire", "val-wave"];
+    [70, 50, 15, 35].forEach(function(v, idx) {
+      document.getElementById(sliders[idx]).value = v;
+      document.getElementById(vals[idx]).textContent = v + "%";
+    });
+    applyVolumes();
+    updateMoodMeta();
+    updatePlaybackUI();
+    if (fromUser) {
+      pulseInsight();
+      showToast(prevName + " 선택을 해제했어요");
+    }
+  }
+
+  function renderChips() {
+    var mg = document.getElementById("mood-grid");
+    mg.innerHTML = "";
+    MOODS.forEach(function(m) {
+      var b = document.createElement("button");
+      b.type = "button";
+      b.className = "mood-chip";
+      b.setAttribute("data-id", m.id);
+      b.setAttribute("aria-pressed", "false");
+      b.innerHTML = '<span class="mood-name">' + esc(m.name) + '</span><span class="mood-state" aria-hidden="true"></span>';
+      b.addEventListener("click", function() {
+        if (selectedMood && selectedMood.id === m.id) {
+          deselectMood(true);
+        } else {
+          selectMood(m, true);
+        }
+      });
+      mg.appendChild(b);
+    });
+    var sr = document.getElementById("somatic-row");
+    sr.innerHTML = "";
+    SOMATICS.forEach(function(s) {
+      var b = document.createElement("button");
+      b.type = "button";
+      b.className = "som-chip";
+      b.setAttribute("data-id", s.id);
+      b.setAttribute("aria-pressed", "false");
+      b.textContent = s.name;
+      b.addEventListener("click", function() { selectSomatic(s, true); });
+      sr.appendChild(b);
+    });
+
+    document.getElementById("insight-quote").textContent = "지금 마음에 가까운 감정을 눌러 보세요";
+    document.getElementById("somatic-guide").hidden = true;
+    updateMoodMeta();
+    updateMoodChips();
+    updatePlaybackUI();
+  }
+
+  function stopBreath() {
+    if (!breathActive) return;
+    breathActive = false;
+    var btn = document.getElementById("btn-breath");
+    var ring = document.getElementById("breath-ring");
+    var lbl = document.getElementById("breath-label");
+    btn.classList.remove("mint-active");
+    btn.setAttribute("aria-label", "4-7-8 호흡 시작");
+    clearTimeout(breathTimer);
+    breathTimer = null;
+    lbl.textContent = "4-7-8 호흡";
+    ring.style.transition = "transform 400ms ease";
+    ring.style.transform = "scale(0.84)";
+    ring.style.borderColor = "rgba(127, 212, 182, 0.28)";
+    if (!rubNodes) document.getElementById("stage-hint").textContent = IDLE_HINT;
+    updatePlaybackUI();
+  }
+
+  function toggleBreath() {
+    if (breathActive) { stopBreath(); return; }
+    breathActive = true;
+    var btn = document.getElementById("btn-breath");
+    var ring = document.getElementById("breath-ring");
+    var lbl = document.getElementById("breath-label");
+    btn.classList.add("mint-active");
+    btn.setAttribute("aria-label", "4-7-8 호흡 중지");
+    lbl.textContent = "호흡 중지";
+    clearTimeout(breathTimer);
+    ensureAudio();
+    updatePlaybackUI();
+    var baseHz = selectedMood ? selectedMood.hz : DEFAULT_HZ;
+    function runCycle() {
+      if (!breathActive) return;
+      document.getElementById("stage-hint").textContent = "코로 천천히 들이마세요 (4초)";
+      ring.style.transition = "transform 4s ease-out, border-color 400ms";
+      ring.style.transform = "scale(1.08)";
+      ring.style.borderColor = "#7FD4B6";
+      strikeBowl(baseHz, 0.45);
+      breathTimer = setTimeout(function() {
+        if (!breathActive) return;
+        document.getElementById("stage-hint").textContent = "숨을 가볍게 머금으세요 (7초)";
+        ring.style.borderColor = "#E6B86A";
+        breathTimer = setTimeout(function() {
+          if (!breathActive) return;
+          document.getElementById("stage-hint").textContent = "입으로 길게 내쉬세요 (8초)";
+          ring.style.transition = "transform 8s ease-in-out, border-color 400ms";
+          ring.style.transform = "scale(0.78)";
+          ring.style.borderColor = "#B8A9F5";
+          strikeBowl(baseHz * 0.75, 0.4);
+          breathTimer = setTimeout(runCycle, 8000);
+        }, 7000);
+      }, 4000);
+    }
+    runCycle();
+  }
+
+  function cycleTimer() {
+    if (timerLeftSec > 0) {
+      clearInterval(timerCountdown);
+      timerCountdown = null;
+      timerLeftSec = 0;
+      if (fadeStarted) resetMasterGain();
+      updateTimerUI();
+      updatePlayBar();
+      showToast("타이머를 껐어요");
+      return;
+    }
+    clearInterval(timerCountdown);
+    timerLeftSec = timerMinutes * 60;
+    fadeStarted = false;
+    if (ctx && masterGain) resetMasterGain();
+    updateTimerUI();
+    updatePlayBar();
+    showToast(timerMinutes + "분 뒤 서서히 꺼져요");
+    timerCountdown = setInterval(function() {
+      timerLeftSec--;
+      if (timerLeftSec <= FADE_SEC && timerLeftSec > 0 && isPlaying) beginFade(timerLeftSec);
+      if (timerLeftSec <= 0) {
+        clearInterval(timerCountdown);
+        timerCountdown = null;
+        timerLeftSec = 0;
+        if (isPlaying) {
+          stopPlayback(false);
+        } else if (fadeStarted) {
+          resetMasterGain();
+        }
+        updateTimerUI();
+        updatePlayBar();
+        showToast("처방 시간이 끝났어요");
+        return;
+      }
+      updateTimerUI();
+      updatePlayBar();
+    }, 1000);
+  }
+
+  function animateVisuals() {
+    requestAnimationFrame(animateVisuals);
+    // Ripples
+    var rc = document.getElementById("rippleCanvas");
+    var rg = rc.getContext("2d");
+    var size = rc.width;
+    rg.clearRect(0, 0, size, size);
+    for (var i = ripples.length - 1; i >= 0; i--) {
+      var rp = ripples[i];
+      rp.r += rp.step;
+      rp.alpha -= 0.011;
+      if (rp.alpha <= 0) { ripples.splice(i, 1); continue; }
+      rg.strokeStyle = rp.color;
+      rg.globalAlpha = rp.alpha;
+      rg.lineWidth = 1.6;
+      rg.beginPath();
+      rg.arc(size / 2, size / 2, rp.r, 0, Math.PI * 2);
+      rg.stroke();
+    }
+    rg.globalAlpha = 1;
+
+    // Waveform: only while sound is actually active
+    var wc = document.getElementById("waveCanvas");
+    var wg = wc.getContext("2d");
+    var w = wc.width, h = wc.height;
+    var showWave = isPlaying || !!rubNodes;
+    if (showWave !== waveShown) {
+      waveShown = showWave;
+      wc.classList.toggle("active", showWave);
+    }
+    wg.clearRect(0, 0, w, h);
+    if (!showWave || !analyser) return;
+    wg.lineWidth = 2.2;
+    wg.strokeStyle = "#E6B86A";
+    wg.beginPath();
+    var buf = new Uint8Array(analyser.frequencyBinCount);
+    analyser.getByteTimeDomainData(buf);
+    var slice = w / buf.length;
+    for (var k = 0; k < buf.length; k++) {
+      var y = ((buf[k] / 128.0) * h) / 2;
+      if (k === 0) wg.moveTo(0, y); else wg.lineTo(k * slice, y);
+    }
+    wg.stroke();
+  }
+
+  function loadLogs() {
+    try {
+      var raw = localStorage.getItem("soundroom_logs");
+      var arr = raw ? JSON.parse(raw) : [];
+      return Array.isArray(arr) ? arr : [];
+    } catch (e) { return []; }
+  }
+
+  function saveLogs(logs) {
+    try {
+      localStorage.setItem("soundroom_logs", JSON.stringify(logs));
+      return true;
+    } catch (e) {
+      return false;
+    }
+  }
+
+  function renderLogs() {
+    var logs = loadLogs();
+    var counts = {};
+    logs.forEach(function(l) { counts[l.mood] = (counts[l.mood] || 0) + 1; });
+    var topMood = "-";
+    var topN = 0;
+    Object.keys(counts).forEach(function(k) {
+      if (counts[k] > topN) { topN = counts[k]; topMood = k; }
+    });
+    document.getElementById("stat-strip").innerHTML =
+      '<div class="stat-box"><div class="stat-lbl">누적 마음 처방</div><div class="stat-val mono">' + logs.length + '회</div></div>' +
+      '<div class="stat-box"><div class="stat-lbl">가장 잦은 감정</div><div class="stat-val">' + esc(topMood) + '</div></div>';
+
+    var list = document.getElementById("log-list");
+    list.innerHTML = "";
+    if (!logs.length) {
+      list.innerHTML = '<div class="caption">아직 남긴 처방 기록이 없어요.</div>';
+      return;
+    }
+    logs.slice(0, 5).forEach(function(item) {
+      var d = document.createElement("div");
+      d.className = "log-item";
+      d.innerHTML =
+        '<div class="log-main">' +
+          '<div class="log-mood">' + esc(item.mood) + ' · ' + esc(item.hz) + ' Hz</div>' +
+          '<div class="log-memo">' + esc(item.memo || "조용한 주파수 처방") + '</div>' +
+        '</div>' +
+        '<span class="log-date mono">' + esc(item.date) + '</span>';
+      list.appendChild(d);
+    });
+  }
+
+  document.getElementById("btn-save-log").addEventListener("click", function() {
+    if (!selectedMood) {
+      showToast("감정을 먼저 골라 주세요");
+      return;
+    }
+    var memo = document.getElementById("memo-input").value.trim();
+    var now = new Date();
+    var ds = String(now.getMonth() + 1).padStart(2, "0") + "-" + String(now.getDate()).padStart(2, "0") + " " + String(now.getHours()).padStart(2, "0") + ":" + String(now.getMinutes()).padStart(2, "0");
+    var logs = loadLogs();
+    logs.unshift({ mood: selectedMood.name, hz: Math.round(selectedMood.hz * bowlMult), memo: memo, date: ds });
+    if (!saveLogs(logs.slice(0, 30))) {
+      showToast("기록을 저장하지 못했어요");
+      return;
+    }
+    document.getElementById("memo-input").value = "";
+    renderLogs();
+    showToast("오늘 처방을 기록했어요");
+  });
+
+  function wrapCanvasText(g, text, maxWidth) {
+    var lines = [], line = "";
+    for (var i = 0; i < text.length; i++) {
+      var test = line + text.charAt(i);
+      if (line && g.measureText(test).width > maxWidth) {
+        lines.push(line);
+        line = text.charAt(i);
+      } else {
+        line = test;
+      }
+    }
+    if (line) lines.push(line);
+    return lines;
+  }
+
+  document.getElementById("btn-export-png").addEventListener("click", function() {
+    if (!selectedMood) {
+      showToast("감정을 먼저 골라 주세요");
+      return;
+    }
+    var memo = document.getElementById("memo-input").value.trim();
+    var cv = document.createElement("canvas");
+    cv.width = 1080; cv.height = 1350;
+    var g = cv.getContext("2d");
+
+    var grad = g.createLinearGradient(0, 0, 0, 1350);
+    grad.addColorStop(0, "#141720"); grad.addColorStop(1, "#0E1016");
+    g.fillStyle = grad; g.fillRect(0, 0, 1080, 1350);
+
+    var rad = g.createRadialGradient(540, 380, 40, 540, 380, 440);
+    rad.addColorStop(0, "rgba(230, 184, 106, 0.16)"); rad.addColorStop(1, "rgba(230, 184, 106, 0)");
+    g.fillStyle = rad; g.fillRect(0, 0, 1080, 1350);
+
+    g.strokeStyle = "rgba(230, 184, 106, 0.24)"; g.lineWidth = 2;
+    g.strokeRect(56, 56, 968, 1238);
+
+    g.fillStyle = "#9DA3B4"; g.font = "600 22px Pretendard, sans-serif";
+    g.fillText("SINGING BOWL SOUNDROOM  ·  MIND PRESCRIPTION", 104, 134);
+
+    var now = new Date();
+    var dateStr = now.getFullYear() + "." + String(now.getMonth() + 1).padStart(2, "0") + "." + String(now.getDate()).padStart(2, "0");
+    g.fillStyle = "#E6B86A"; g.font = "600 22px JetBrains Mono, monospace";
+    g.fillText(dateStr, 836, 134);
+
+    g.strokeStyle = "#E6B86A"; g.lineWidth = 3;
+    g.beginPath(); g.arc(540, 355, 112, 0, Math.PI * 2); g.stroke();
+    g.strokeStyle = "rgba(230, 184, 106, 0.42)"; g.lineWidth = 1.5;
+    g.beginPath(); g.arc(540, 355, 84, 0, Math.PI * 2); g.stroke();
+    g.fillStyle = "#E6B86A"; g.font = "700 40px JetBrains Mono, monospace"; g.textAlign = "center";
+    g.fillText(Math.round(selectedMood.hz * bowlMult) + " Hz", 540, 370);
+
+    g.fillStyle = "#F2EFE9"; g.font = "700 52px Hahmlet, serif";
+    g.fillText(selectedMood.name, 540, 548);
+
+    g.fillStyle = "#C7CBD6"; g.font = "400 29px Hahmlet, serif";
+    var chars = selectedMood.quote.split(""), line = "", y = 626, maxW = 820;
+    for (var i = 0; i < chars.length; i++) {
+      var test = line + chars[i];
+      if (g.measureText(test).width > maxW) { g.fillText(line, 540, y); line = chars[i]; y += 48; }
+      else line = test;
+    }
+    if (line) g.fillText(line, 540, y);
+
+    g.fillStyle = "#7FD4B6"; g.font = "600 23px Pretendard, sans-serif";
+    g.fillText(selectedSomatic ? (selectedSomatic.name + " · 4-7-8 호흡 이완") : "4-7-8 호흡 이완", 540, 890);
+
+    if (memo) {
+      g.fillStyle = "#F3EFE8"; g.font = "600 25px Pretendard, sans-serif";
+      var memoLines = wrapCanvasText(g, "“" + memo + "”", 872);
+      if (memoLines.length > 2) {
+        memoLines = memoLines.slice(0, 2);
+        memoLines[1] = memoLines[1].slice(0, -1) + "…";
+      }
+      var my = 950;
+      memoLines.forEach(function(ln) { g.fillText(ln, 540, my); my += 36; });
+    }
+
+    g.fillStyle = "#1E222E"; g.fillRect(104, 1030, 872, 130);
+    g.fillStyle = "#9DA3B4"; g.font = "600 21px Pretendard, sans-serif";
+    g.fillText("처방 사운드 믹스", 540, 1076);
+    g.fillStyle = "#E6B86A";
+    var mixText =
+      "싱잉볼 " + document.getElementById("sl-bowl").value + "%  ·  " +
+      "빗소리 " + document.getElementById("sl-rain").value + "%  ·  " +
+      "모닥불 " + document.getElementById("sl-fire").value + "%  ·  " +
+      selectedMood.waveName;
+    var mixFont = 24;
+    g.font = "600 " + mixFont + "px JetBrains Mono, monospace";
+    while (g.measureText(mixText).width > 840 && mixFont > 16) {
+      mixFont -= 2;
+      g.font = "600 " + mixFont + "px JetBrains Mono, monospace";
+    }
+    g.fillText(mixText, 540, 1126);
+
+    g.fillStyle = "#676D7E"; g.font = "600 21px Pretendard, sans-serif";
+    g.fillText("싱잉볼 사운드룸  |  일상의 심리학", 540, 1246);
+
+    var url = cv.toDataURL("image/png");
+    var fname = "singing-bowl-prescription-" + selectedMood.id + ".png";
+    document.getElementById("png-preview-img").src = url;
+    var dlBtn = document.getElementById("btn-download-modal");
+    dlBtn.href = url;
+    dlBtn.download = fname;
+    document.getElementById("png-modal").classList.add("open");
+    showToast("처방 카드를 만들었어요");
+  });
+
+  document.getElementById("btn-close-modal").addEventListener("click", function() {
+    document.getElementById("png-modal").classList.remove("open");
+  });
+  document.getElementById("png-modal").addEventListener("click", function(e) {
+    if (e.target === this) this.classList.remove("open");
+  });
+
+  // Bowl interactions: short tap = strike, long press = rub resonance
+  var bowlEl = document.getElementById("bowl-tap");
+  var didRub = false;
+  var pressId = null;
+  bowlEl.addEventListener("pointerdown", function(e) {
+    if (pressId !== null) return;
+    pressId = e.pointerId;
+    didRub = false;
+    try { bowlEl.setPointerCapture(e.pointerId); } catch (err) {}
+    clearTimeout(rubTimer);
+    rubTimer = setTimeout(function() {
+      didRub = true;
+      startRubbing();
+    }, 320);
+  });
+  bowlEl.addEventListener("pointerup", function(e) {
+    if (pressId !== e.pointerId) return;
+    pressId = null;
+    try { bowlEl.releasePointerCapture(e.pointerId); } catch (err) {}
+    if (didRub) stopRubbing();
+    else {
+      clearTimeout(rubTimer);
+      strikeBowl(selectedMood ? selectedMood.hz : DEFAULT_HZ, 1.0);
+    }
+  });
+  bowlEl.addEventListener("pointercancel", function(e) {
+    if (pressId !== e.pointerId) return;
+    pressId = null;
+    clearTimeout(rubTimer);
+    if (didRub) stopRubbing();
+  });
+  bowlEl.addEventListener("keydown", function(e) {
+    if (e.key === "Enter" || e.key === " " || e.key === "Spacebar") {
+      e.preventDefault();
+      if (e.repeat) return;
+      strikeBowl(selectedMood ? selectedMood.hz : DEFAULT_HZ, 1.0);
+    }
+  });
+
+  document.querySelectorAll(".size-chip").forEach(function(btn) {
+    btn.addEventListener("click", function() {
+      bowlMult = parseFloat(this.getAttribute("data-mult"));
+      document.querySelectorAll(".size-chip").forEach(function(b) { b.classList.remove("selected"); });
+      this.classList.add("selected");
+      updateMoodMeta();
+      strikeBowl(selectedMood ? selectedMood.hz : DEFAULT_HZ, 0.9);
+    });
+  });
+
+  document.getElementById("btn-master").addEventListener("click", toggleMaster);
+  document.getElementById("btn-none-mood").addEventListener("click", function() {
+    deselectMood(true);
+  });
+  document.getElementById("btn-clear-mood").addEventListener("click", function() {
+    var prev = selectedMood;
+    deselectMood(true);
+    if (prev) {
+      var chip = document.querySelector('.mood-chip[data-id="' + prev.id + '"]');
+      if (chip) chip.focus();
+    }
+  });
+  document.getElementById("playbar-stop").addEventListener("click", function() {
+    if (isPlaying || breathActive) stopAllSound();
+  });
+  document.getElementById("btn-breath").addEventListener("click", toggleBreath);
+  document.getElementById("btn-timer").addEventListener("click", cycleTimer);
+
+  [["sl-bowl", "val-bowl"], ["sl-rain", "val-rain"], ["sl-fire", "val-fire"], ["sl-wave", "val-wave"]].forEach(function(pair) {
+    document.getElementById(pair[0]).addEventListener("input", function() {
+      document.getElementById(pair[1]).textContent = this.value + "%";
+      applyVolumes();
+    });
+  });
+
+  renderChips();
+  renderLogs();
+  animateVisuals();
+})();
+</script>
+</body>
+</html>
