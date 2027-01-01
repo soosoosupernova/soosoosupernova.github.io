@@ -48,7 +48,6 @@
   /* 결과 화면 도달: 한 번만 기록 */
   var RESULT = {
     '2027-talisman': '#result.on',
-    '2027-keyring': '#s-result.is-on',
     'destiny-number': '#screen-out.is-on',
     'taste-bingo': '#s-board:not([hidden])'
   };
